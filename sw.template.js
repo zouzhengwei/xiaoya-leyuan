@@ -5,13 +5,19 @@ const CACHE = 'xydy-' + VERSION;
 const INDEX = new URL('./index.html', self.location.href).href;
 const ROOT = new URL('./', self.location.href).href;
 
-/* 安装：逐个缓存本版本静态资源；单个失败不阻断安装（弱网容错，未命中资源会在后续访问时按需回填） */
+/* 安装：先缓存核心资源（页面/清单/本地库/图标/常用音频）并立即接管；
+   其余资源后台尽力预热，失败不阻断激活，后续访问由 fetch 处理器按需回填。弱网下不会长时间卡在安装中。 */
+const CORE = PRECACHE.filter(u =>
+  /\/(index\.html|manifest\.webmanifest|libs\/|icons\/icon-192\.png|icons\/apple-touch-icon\.png)/.test(u) ||
+  /assets\/audio\/(praise1|win1|hello|try)\.mp3/.test(u)
+);
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c => Promise.all(PRECACHE.map(url => c.add(url).catch(() => null))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all(CORE.map(url => c.add(url).catch(() => null)));
+    await self.skipWaiting();
+    Promise.all(PRECACHE.filter(u => CORE.indexOf(u) < 0).map(url => c.add(url).catch(() => null))).catch(() => {});
+  })());
 });
 
 /* 激活：清掉旧版本缓存，立即接管页面 */

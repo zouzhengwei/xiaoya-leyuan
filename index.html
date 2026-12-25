@@ -3402,8 +3402,8 @@ window.addEventListener('pagehide',flushState);
     if(reloading)return;reloading=true;
     if(hadController){applyUpdate();}
   });
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
+  /* 无需等待 window.load：弱网下静态资源未全部加载完也能尽早注册 SW */
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
       document.addEventListener('visibilitychange',function(){if(!document.hidden){try{reg.update();}catch(e){}}});
       var btn=document.getElementById('chkUpdate');
       if(btn)btn.onclick=function(){
@@ -3416,7 +3416,6 @@ window.addEventListener('pagehide',flushState);
         }).catch(function(){showToast('检查更新失败，请检查网络',null,true);});
       };
     }).catch(function(e){try{console.warn('SW register failed',e);}catch(_){}});
-  });
 })();
 </script>
 </body>
