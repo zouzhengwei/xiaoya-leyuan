@@ -4,3 +4,4 @@ verify-last.txt
 node_modules/
 .DS_Store
 *.log
+live-check.txt
