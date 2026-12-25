@@ -5,11 +5,11 @@ const CACHE = 'xydy-' + VERSION;
 const INDEX = new URL('./index.html', self.location.href).href;
 const ROOT = new URL('./', self.location.href).href;
 
-/* 安装：一次性缓存本版本全部静态资源；skipWaiting 让新版本立即接管 */
+/* 安装：逐个缓存本版本静态资源；单个失败不阻断安装（弱网容错，未命中资源会在后续访问时按需回填） */
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE)
-      .then(c => c.addAll(PRECACHE))
+      .then(c => Promise.all(PRECACHE.map(url => c.add(url).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
