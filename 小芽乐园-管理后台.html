@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小芽乐园 · 管理后台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#FF8A65;--ink:#3E2C25;--muted:#8B7A72;--line:#EAE0D9;--bg:#F6F1EC;
+  --blue:#4D96FF;--green:#4CAF50;--red:#E5533D;--yellow:#F2B705;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:18px 0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{padding:0 20px 18px;font-size:18px;font-weight:800;color:var(--coral)}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;border:none;background:none;padding:12px 20px;font-size:14px;color:var(--ink);cursor:pointer;text-align:left;font-weight:600;border-left:3px solid transparent}
+nav button:hover{background:#FBF6F2}
+nav button.on{background:#FFF2EB;color:var(--coral);border-left-color:var(--coral)}
+nav .em{font-size:17px}
+aside .foot{margin-top:auto;padding:12px 20px;font-size:11px;color:var(--muted);line-height:1.7}
+main{padding:22px 26px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.topbar h1{font-size:21px}
+.topbar p{font-size:12px;color:var(--muted);margin-top:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button.btn{border:none;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.btn.primary{background:var(--coral);color:#fff}
+.btn.primary:hover{filter:brightness(.95)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:#FBF6F2}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #F3C9C2}
+.btn.danger:hover{background:#FFF3F1}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn.blue{background:var(--blue);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:15px;margin-bottom:4px}
+.panel .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.hidden{display:none!important}
+.gcard{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:#fff}
+.gcard .gi{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0}
+.gcard .gn{flex:1;min-width:0}
+.gcard .gn b{font-size:14px}
+.gcard .gn p{font-size:11px;color:var(--muted);margin-top:2px}
+.gcard .grow{display:flex;align-items:center;gap:7px}
+.gcard .cat{font-size:11px;background:#F4EEE9;color:#8B7A72;padding:3px 9px;border-radius:9px;font-weight:700}
+input,select,textarea{font-family:inherit;font-size:13px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #FFD8C8;border-color:var(--coral)}
+textarea{resize:vertical;min-height:36px}
+label.f{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:8px 0 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle{position:relative;width:42px;height:24px;border-radius:20px;background:#DED4CE;cursor:pointer;transition:.2s;flex-shrink:0}
+.toggle.on{background:var(--green)}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on::after{left:21px}
+.hint{font-size:11px;color:var(--muted);background:#FBF6F2;border-radius:9px;padding:8px 11px;margin-bottom:10px;line-height:1.7}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#3E2C25;color:#fff;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.mini{font-size:11px;color:var(--muted)}
+/* 每关卡片 */
+.lvcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#FDFBF9}
+.lvcard .lvhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.lvcard .lvhead b{font-size:13px;flex:1}
+.lvcard .lvhead .cnt{font-size:11px;color:var(--muted)}
+/* 内容项编辑 */
+.ctable{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:4px}
+.ctable .ctrow{display:grid;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid #F3ECE6}
+.ctable .ctrow:last-child{border-bottom:none}
+.ctable .ctrow.head{background:#FAF5F1;font-size:11px;color:var(--muted);font-weight:700}
+.ctable .sw{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);padding:0;cursor:pointer}
+.ctable .emc{text-align:center;font-size:20px}
+.pen-tpl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pen-mini{width:42px;height:42px;background:#fff;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.pen-mini path{fill:none;stroke:#FF8A65;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pick label{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 9px;font-size:12px;cursor:pointer;font-weight:600}
+.pick input{width:auto}
+.pick label.on{border-color:var(--coral);background:#FFF3EC}
+.up-audio{font-size:11px}
+.badge-snd{font-size:10px;background:var(--blue);color:#fff;border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:700}
+/* 预览 */
+.preview{position:sticky;top:12px}
+.preview iframe{width:100%;height:calc(100vh - 150px);min-height:620px;border:none;border-radius:12px;background:#FFFBF5}
+.pv-bar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.pv-bar select{width:auto;flex:1;min-width:140px}
+.layout2{display:grid;grid-template-columns:1fr 400px;gap:16px;align-items:start}
+@media(max-width:1100px){.layout2{grid-template-columns:1fr}}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px}.brand,.foot{display:none}nav{display:flex}nav button{border-left:none;border-bottom:3px solid transparent;white-space:nowrap}main{padding:14px}}
+/* 主题卡片 */
+.theme-cards{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.theme-cards .tcard{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;background:#fff;color:var(--ink)}
+.theme-cards .tcard.on{border-color:var(--coral);background:#FFF3EC;color:var(--coral)}
+.theme-cards .tdot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+/* 裁剪框弹层 */
+.crop-mask{position:fixed;inset:0;background:rgba(30,20,15,.55);display:flex;align-items:center;justify-content:center;z-index:300}
+.crop-dialog{background:#fff;border-radius:14px;padding:16px;max-width:92vw;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.crop-dialog h3{font-size:15px;margin-bottom:10px}
+.crop-stage{position:relative;display:inline-block;max-width:80vw;line-height:0;touch-action:none;user-select:none}
+.crop-stage img{max-width:80vw;max-height:58vh;display:block;border-radius:8px}
+.crop-box{position:absolute;border:2px solid #FF8A65;box-shadow:0 0 0 9999px rgba(0,0,0,.35);cursor:move;box-sizing:border-box}
+.crop-box .ch{position:absolute;right:-8px;bottom:-8px;width:18px;height:18px;background:#FF8A65;border-radius:5px;cursor:se-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+/* 裁剪网格 & 工具栏 */
+.crop-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.55) 1px,transparent 1px);background-size:33.333% 33.333%}
+.crop-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.crop-tools .ct{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink)}
+.crop-tools .ct-sel{width:auto;font-size:12px;padding:5px 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand">🌱 小芽乐园<small>管理后台 · 配置即预览</small></div>
+    <nav id="nav">
+      <button data-tab="games" class="on"><span class="em">🎮</span>游戏与上架</button>
+      <button data-tab="config"><span class="em">🧩</span>内容与关卡</button>
+      <button data-tab="data"><span class="em">💾</span>导入 / 导出</button>
+    </nav>
+    <div class="foot">配置存本机浏览器(localStorage)，与游戏同源共享。右侧可实时预览。</div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div><h1 id="hTitle">游戏与上架</h1><p id="hSub">配置名称、图标、分类与是否显示</p></div>
+      <div class="acts">
+        <button class="btn ghost" onclick="openGame()">▶ 新窗口打开游戏</button>
+        <button class="btn danger" onclick="doReset()">↺ 恢复默认</button>
+        <button class="btn primary" onclick="doSave()">💾 保存并刷新预览</button>
+      </div>
+    </div>
+
+    <!-- 游戏与上架 -->
+    <section id="tab-games">
+      <div class="panel"><h2>游戏列表</h2><div class="sub">关闭开关可临时下架；名称/图标/分类可改。</div><div id="gameList"></div></div>
+      <div class="panel">
+        <h2>图片定制</h2><div class="sub">上传图片替换用户端内容：选「范围」→上传→拖动裁剪框精细选区→确认裁剪（确保效果）</div>
+        <label class="f">选择范围</label>
+        <select id="imgSlot" onchange="updateImgThumb()"></select>
+        <div class="acts" style="margin:10px 0"><label class="btn blue sm" style="cursor:pointer;display:inline-block">⬆ 上传图片<input type="file" accept="image/*" id="imgFile" style="display:none"></label><button class="btn ghost sm" onclick="removeImg()">移除该图</button></div>
+        <div class="mini" id="imgTip"></div>
+        <div id="imgThumb" style="margin-top:8px"></div>
+      </div>
+      <div class="panel">
+        <h2>限时提醒</h2><div class="sub">每关设定时长，临近结束语音提醒孩子加油完成（温和提示，不强制中止）</div>
+        <div class="grid2">
+          <div><label class="f">开启限时</label><select id="limOn"><option value="1">开启</option><option value="0">关闭</option></select></div>
+          <div><label class="f">每关时长（秒）</label><input id="limSec" type="number" min="10" max="300" value="60"></div>
+          <div><label class="f">临近提醒（剩余多少秒提醒）</label><input id="limWarn" type="number" min="3" max="120" value="15"></div>
+          <div><label class="f">每日时长上限（分钟，0=不限）</label><input id="limDaily" type="number" min="0" max="120" value="0"></div>
+        </div>
+        <div class="mini" style="margin-top:6px">每日上限到达后，用户端会温和拦停并引导休息；宝宝端改这个值需先过家长数字门禁。</div>
+        <div class="acts" style="margin-top:10px"><button class="btn primary sm" onclick="applyLimit()">应用</button></div>
+      </div>
+      <div class="panel">
+        <h2>外观 · 主题与字体</h2><div class="sub">选择产品视觉风格；字体用本机已装字体（无需下载）</div>
+        <label class="f">视觉风格（5 套）</label>
+        <div id="themeCards" class="theme-cards"></div>
+        <div class="acts" style="margin:10px 0 8px"><button class="btn blue" onclick="fetchLocalFonts()">🔤 一键获取本机字体</button></div>
+        <label class="f">当前字体</label>
+        <select id="fontSel" onchange="applyFont()"><option value="">默认（系统字体）</option></select>
+        <div class="mini" id="fontTip" style="margin-top:6px">点「一键获取本机字体」读取系统已装字体（需 Chrome/Edge，且 https 或 localhost）。选楷体（KaiTi/楷体/STKaiti）效果最好。</div>
+      </div>
+    </section>
+
+    <!-- 内容与关卡（合并） -->
+    <section id="tab-config" class="hidden">
+      <div class="layout2">
+        <div>
+          <div class="panel">
+            <label class="f">选择游戏</label>
+            <select id="cfgGame" onchange="renderConfig()"></select>
+            <div class="mini" id="cfgTip" style="margin-top:6px"></div>
+          </div>
+          <div id="cfgPanel"></div>
+        </div>
+        <div class="preview">
+          <div class="panel" style="padding:12px">
+            <div class="pv-bar">
+              <span style="font-size:13px;font-weight:700">📱 实时预览</span>
+              <select id="pvLv" onchange="refreshPreview()" style="width:auto"></select>
+              <button class="btn ghost sm" onclick="refreshPreview(true)">↻ 刷新</button>
+            </div>
+            <iframe id="pvFrame" src="about:blank"></iframe>
+            <div class="mini" style="margin-top:6px">提示：点「保存并刷新预览」后此处显示最新效果</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 导入导出 -->
+    <section id="tab-data" class="hidden">
+      <div class="panel">
+        <h2>导出配置</h2><div class="sub">复制备份或下载文件</div>
+        <textarea id="exportArea" style="min-height:200px;font-family:monospace;font-size:12px" readonly></textarea>
+        <div class="acts" style="margin-top:10px"><button class="btn ghost" onclick="copyExport()">📋 复制</button><button class="btn ghost" onclick="downloadExport()">⬇ 下载 .json</button></div>
+      </div>
+      <div class="panel">
+        <h2>导入配置</h2><div class="sub">粘贴之前导出的 JSON，覆盖当前配置</div>
+        <textarea id="importArea" style="min-height:150px;font-family:monospace;font-size:12px" placeholder='粘贴配置 JSON...'></textarea>
+        <div class="acts" style="margin-top:10px"><button class="btn primary" onclick="doImport()">导入并保存</button></div>
+      </div>
+      <div class="panel">
+        <h2>学习存档</h2><div class="sub">查看与清除本机学习进度（保留游戏配置）</div>
+        <div class="mini" id="saveInfo" style="line-height:1.9"></div>
+        <div class="acts" style="margin-top:8px"><button class="btn ghost" onclick="clearActiveSaves()">清空当前宝贝进度</button><button class="btn danger" onclick="clearSaves()">🗑 清空全部存档</button></div>
+      </div>
+      <div class="panel">
+        <h2>成长档案 · 进度总览</h2><div class="sub">成长雷达 / 近 7 天趋势 / 本周报 + 按游戏明细（来自游戏内学习进度，只读）</div>
+        <label class="f">选择宝贝</label>
+        <select id="archProfile" onchange="renderArchive()"></select>
+        <div id="archiveList" style="margin-top:10px"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="crop-mask" id="cropMask" style="display:none">
+  <div class="crop-dialog">
+    <h3>裁剪图片 <small id="cropSlotName" class="mini"></small></h3>
+    <div class="crop-stage" id="cropStage">
+      <img id="cropImg" alt="">
+      <div class="crop-box" id="cropBox"><div class="crop-grid" id="cropGrid"></div><span class="ch" id="cropSE"></span></div>
+    </div>
+    <div class="mini" id="cropTip" style="margin-top:8px">拖动选框移动，拖右下角缩放；确认后按选区裁剪</div>
+    <div class="crop-tools">
+      <label class="ct"><input type="checkbox" id="cropAspectLock" checked onchange="onAspectLock()"> 锁定比例</label>
+      <select id="cropRatio" class="ct-sel" onchange="onRatioChange()">
+        <option value="slot">范围默认</option>
+        <option value="free">自由</option>
+        <option value="1">1:1</option>
+        <option value="1.3333">4:3</option>
+        <option value="0.75">3:4</option>
+        <option value="1.7778">16:9</option>
+        <option value="0.5625">9:16</option>
+      </select>
+      <button class="btn ghost sm" onclick="rotateCrop(-90)">⟲ 左旋</button>
+      <button class="btn ghost sm" onclick="rotateCrop(90)">⟳ 右旋</button>
+      <label class="ct"><input type="checkbox" id="cropGridOn" checked onchange="toggleGrid()"> 网格</label>
+    </div>
+    <div class="acts" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost sm" onclick="cancelCrop()">取消</button><button class="btn primary sm" onclick="confirmCrop()">确认裁剪</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="libs/hanzi-data.js"></script>
+<script>
+const DEFAULT_SEED={"__v":4,"games":[{"id":"color","emoji":"🎨","name":"颜色配对","cat":"认知","bg":"coral","goals":"颜色 · 分类 · 手眼","time":"3分钟","on":true},{"id":"shape","emoji":"🔺","name":"形状找家","cat":"认知","bg":"blue","goals":"形状 · 配对 · 手眼","time":"3分钟","on":true},{"id":"animal","emoji":"🐘","name":"动物的叫声","cat":"语言","bg":"green","goals":"词汇 · 拟声 · 听觉","time":"3分钟","on":true},{"id":"emotion","emoji":"😊","name":"表情猜猜","cat":"情绪","bg":"purple","goals":"情绪 · 共情 · 表达","time":"3分钟","on":true},{"id":"song","emoji":"🎵","name":"儿歌律动","cat":"动作","bg":"yellow","goals":"节奏 · 大运动 · 协调","time":"4分钟","on":true},{"id":"number","emoji":"🔢","name":"数字探险","cat":"认知","bg":"coral","goals":"数概念 · 点数 · 数量","time":"4分钟","on":true},{"id":"sticker","emoji":"⭐","name":"贴贴乐","cat":"动作","bg":"cyan","goals":"精细动作 · 专注 · 控制","time":"4分钟","on":true},{"id":"beads","emoji":"📿","name":"串珠子","cat":"动作","bg":"cyan","goals":"精细动作 · 捏取 · 手眼","time":"4分钟","on":true},{"id":"trace","emoji":"✏️","name":"描一描","cat":"动作","bg":"green","goals":"握笔 · 控制 · 手眼","time":"3分钟","on":true},{"id":"pen","emoji":"🖊️","name":"控笔练习","cat":"动作","bg":"green","goals":"控笔 · 一笔成型 · 打分","time":"3分钟","on":true},{"id":"seek","emoji":"🔍","name":"找一找","cat":"观察","bg":"purple","goals":"搜寻 · 注意力 · 观察","time":"3分钟","on":true},{"id":"hanzi","emoji":"✍️","name":"汉字描红","cat":"语言","bg":"green","goals":"笔顺 · 识字 · 运笔","time":"4分钟","on":true}],"content":{"color":[{"id":"red","c":"#FF6B6B","n":"红色","e":"🍎","obj":"苹果","say":"红色，像苹果一样红"},{"id":"yellow","c":"#FFD93D","n":"黄色","e":"🍌","obj":"香蕉","say":"黄色，像香蕉一样黄"},{"id":"blue","c":"#4D96FF","n":"蓝色","e":"💧","obj":"水珠","say":"蓝色，像天空和水一样蓝"},{"id":"green","c":"#6BCB77","n":"绿色","e":"🍃","obj":"叶子","say":"绿色，像小叶子一样绿"},{"id":"orange","c":"#FF9F43","n":"橙色","e":"🍊","obj":"橘子","say":"橙色，像橘子一样橙"},{"id":"purple","c":"#BA68C8","n":"紫色","e":"🍇","obj":"葡萄","say":"紫色，像葡萄一样紫"},{"id":"pink","c":"#FF80AB","n":"粉色","e":"🌸","obj":"小花","say":"粉色，像小花一样粉"},{"id":"brown","c":"#A1887F","n":"棕色","e":"🐻","obj":"小熊","say":"棕色，像小熊一样棕"},{"id":"grey","c":"#9E9E9E","n":"灰色","e":"🐘","obj":"大象","say":"灰色，像大象一样灰"},{"id":"black","c":"#455A64","n":"深色","e":"🌑","obj":"夜空","say":"深色，像夜晚一样深"}],"shape":[{"id":"circle","n":"圆形","c":"#FF8A65"},{"id":"square","n":"方形","c":"#64B5F6"},{"id":"triangle","n":"三角","c":"#81C784"},{"id":"star","n":"星形","c":"#FFD54F"},{"id":"heart","n":"心形","c":"#EF5350","html":"❤"},{"id":"oval","n":"椭圆","c":"#BA68C8"},{"id":"diamond","n":"菱形","c":"#4DD0E1"},{"id":"rect","n":"长方","c":"#FF9F43"},{"id":"cross","n":"十字","c":"#6BCB77"},{"id":"crescent","n":"月牙","c":"#FF80AB"}],"animal":[{"id":"dog","e":"🐶","n":"小狗","c":"#FF8A65","cry":"小狗汪汪","voice":"dog"},{"id":"cat","e":"🐱","n":"小猫","c":"#64B5F6","cry":"小猫喵喵","voice":"cat"},{"id":"chick","e":"🐤","n":"小鸡","c":"#FFD54F","cry":"小鸡叽叽","voice":"chick"},{"id":"cow","e":"🐮","n":"小牛","c":"#81C784","cry":"小牛哞哞","voice":"cow"},{"id":"frog","e":"🐸","n":"青蛙","c":"#4DD0E1","cry":"青蛙呱呱","voice":"frog"},{"id":"duck","e":"🦆","n":"小鸭","c":"#4FC3F7","cry":"小鸭嘎嘎","voice":"duck"},{"id":"bear","e":"🐻","n":"小熊","c":"#BCAAA4","cry":"小熊嗷嗷","voice":"bear"},{"id":"rabbit","e":"🐰","n":"小兔","c":"#F8BBD0","cry":"小兔吱吱","voice":"rabbit"}],"emotion":[{"id":"happy","e":"😊","n":"开心","c":"#FFD54F"},{"id":"sad","e":"😢","n":"难过","c":"#64B5F6"},{"id":"angry","e":"😠","n":"生气","c":"#FF8A65"},{"id":"surprise","e":"😮","n":"惊讶","c":"#BA68C8"},{"id":"scared","e":"😨","n":"害怕","c":"#4DD0E1"},{"id":"sleepy","e":"😴","n":"想睡觉","c":"#9575CD"},{"id":"shy","e":"😳","n":"害羞","c":"#F48FB1"},{"id":"love","e":"🥰","n":"爱你","c":"#F06292"}],"sticker":[{"id":"s1","e":"🌟","c":"#FFD54F"},{"id":"s2","e":"❤","c":"#EF5350"},{"id":"s3","e":"🎈","c":"#4DD0E1"},{"id":"s4","e":"🌸","c":"#BA68C8"},{"id":"s5","e":"🍬","c":"#FF80AB"},{"id":"s6","e":"🦋","c":"#64B5F6"},{"id":"s7","e":"🐟","c":"#4FC3F7"},{"id":"s8","e":"🍋","c":"#FFD54F"},{"id":"s9","e":"🍄","c":"#FF8A65"},{"id":"s10","e":"🌷","c":"#F06292"}],"beads":[{"id":"r","e":"🔴","c":"#FF6B6B"},{"id":"y","e":"🟡","c":"#FFD93D"},{"id":"b","e":"🔵","c":"#4D96FF"},{"id":"g","e":"🟢","c":"#6BCB77"},{"id":"p","e":"🟣","c":"#BA68C8"}],"seek":{"targets":["🐰","🐻","🐤","🐮","🐱","🐶","🐸","🦆"],"decor":["🌸","🌼","🌻","🍀","🦋","🐝","🍄","🌺","🌷","🍃","🍁","🐚","💧","🍋","🐞","💖"]},"song":{"acts":[{"id":"clap","e":"👏","n":"拍拍手","sound":"clap"},{"id":"stomp","e":"🦶","n":"跺跺脚","sound":"stomp"},{"id":"spin","e":"🔄","n":"转个圈","sound":"spin"},{"id":"nod","e":"🙂","n":"点点头","sound":"nod"},{"id":"jump","e":"🦘","n":"跳一跳","sound":"jump"},{"id":"wave","e":"👋","n":"挥挥手","sound":"wave"}]},"trace":[{"name":"一条横线","d":"M45 125 L205 125"},{"name":"一条竖线","d":"M125 45 L125 205"},{"name":"一条斜线","d":"M60 60 L190 190"},{"name":"一个圆","d":"M125 125 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"},{"name":"一个方框","d":"M60 60 L190 60 L190 190 L60 190 Z"},{"name":"一个三角","d":"M125 50 L200 195 L50 195 Z"},{"name":"一颗心","d":"M125 200 C40 140 55 55 105 75 C118 80 125 92 125 100 C125 92 132 80 145 75 C195 55 210 140 125 200 Z"},{"name":"一颗星","d":"M125 40 L150 110 L225 112 L165 158 L187 228 L125 185 L63 228 L85 158 L25 112 L100 110 Z"},{"name":"一个菱形","d":"M125 40 L205 125 L125 210 L45 125 Z"},{"name":"弯弯的波浪","d":"M40 130 Q75 70 110 130 T180 130"},{"name":"一座小山","d":"M40 185 L90 105 L125 150 L160 95 L210 185"},{"name":"一个十字","d":"M125 55 L125 195 M55 125 L195 125"},{"name":"一个半圆","d":"M50 160 A75 75 0 0 1 200 160"},{"name":"一道闪电","d":"M150 40 L90 130 L135 130 L110 210 L175 110 L130 110 Z"},{"name":"一个小水滴","d":"M125 45 C170 110 190 140 190 165 A65 65 0 1 1 60 165 C60 140 80 110 125 45 Z"},{"name":"一轮月牙","d":"M150 45 A80 80 0 1 0 150 205 A60 60 0 1 1 150 45 Z"}],"pen":[{"id":"p1","name":"短横线","d":"M62 125 L188 125","kind":"line"},{"id":"p2","name":"竖线","d":"M125 62 L125 188","kind":"line"},{"id":"p3","name":"斜线","d":"M72 72 L178 178","kind":"line"},{"id":"p4","name":"长横线","d":"M38 125 L212 125","kind":"line"},{"id":"p5","name":"长竖线","d":"M125 38 L125 212","kind":"line"},{"id":"p6","name":"折线","d":"M52 178 L92 88 L132 178 L172 92","kind":"curve"},{"id":"p7","name":"波浪线","d":"M38 132 Q74 82 110 132 T182 132","kind":"curve"},{"id":"p8","name":"半圆","d":"M52 162 A73 73 0 0 1 198 162","kind":"curve"},{"id":"p9","name":"圆形","d":"M125 125 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0","kind":"curve"},{"id":"p10","name":"方框","d":"M64 64 L186 64 L186 186 L64 186 Z","kind":"curve"},{"id":"p11","name":"三角","d":"M125 52 L196 192 L54 192 Z","kind":"curve"},{"id":"p12","name":"十字","d":"M125 56 L125 194 M56 125 L194 125","kind":"curve"},{"id":"p13","name":"心形","d":"M125 196 C48 142 62 62 105 79 C117 84 125 94 125 101 C125 94 133 84 145 79 C188 62 202 142 125 196 Z","kind":"curve"},{"id":"p14","name":"星形","d":"M125 44 L149 108 L216 110 L163 150 L182 216 L125 177 L68 216 L87 150 L34 110 L101 108 Z","kind":"curve"},{"id":"p15","name":"螺旋","d":"M125 125 m0 -12 a12 12 0 1 1 -12 12 a24 24 0 1 0 24 -24 a36 36 0 1 1 -36 36 a48 48 0 1 0 48 -48","kind":"curve"},{"id":"p16","name":"小房子","d":"M62 190 L62 112 L125 60 L188 112 L188 190 Z","kind":"curve"}],"hanzi":[{"id":"h1","c":"一"},{"id":"h2","c":"二"},{"id":"h3","c":"三"},{"id":"h4","c":"四"},{"id":"h5","c":"五"},{"id":"h6","c":"六"},{"id":"h7","c":"七"},{"id":"h8","c":"八"},{"id":"h9","c":"九"},{"id":"h10","c":"十"},{"id":"h11","c":"人"},{"id":"h12","c":"口"},{"id":"h13","c":"手"},{"id":"h14","c":"大"},{"id":"h15","c":"小"},{"id":"h16","c":"上"},{"id":"h17","c":"下"},{"id":"h18","c":"山"},{"id":"h19","c":"水"},{"id":"h20","c":"火"},{"id":"h21","c":"木"},{"id":"h22","c":"日"},{"id":"h23","c":"月"}]},"levels":{"color":[{"ids":["red","yellow","blue"]},{"ids":["red","yellow","blue","green"]},{"ids":["red","yellow","blue","brown"]},{"ids":["yellow","blue","green","orange","grey"]},{"ids":["red","blue","green","orange","purple"]},{"ids":["red","yellow","green","pink","black"]},{"ids":["red","yellow","blue","green","orange","purple"]},{"ids":["yellow","blue","green","purple","pink","brown"]},{"ids":["red","blue","orange","pink","grey","black"]},{"ids":["red","yellow","blue","green","orange","purple","pink"]},{"ids":["yellow","blue","green","orange","purple","brown","grey"]},{"ids":["red","green","purple","pink","brown","grey","black"]},{"ids":["red","yellow","blue","green","orange","purple","pink","brown"]},{"ids":["yellow","blue","green","orange","purple","pink","grey","black"]},{"ids":["red","yellow","green","orange","brown","grey","black","pink"]},{"ids":["red","yellow","blue","green","brown","grey","black","pink"]}],"shape":[{"ids":["circle","square","triangle"]},{"ids":["circle","square","triangle","star"]},{"ids":["circle","square","star","heart"]},{"ids":["circle","square","triangle","star","heart"]},{"ids":["square","triangle","star","heart","oval"]},{"ids":["circle","triangle","star","oval","diamond"]},{"ids":["circle","square","triangle","star","heart","oval"]},{"ids":["square","star","heart","oval","diamond","rect"]},{"ids":["circle","triangle","heart","oval","diamond","cross"]},{"ids":["circle","square","triangle","star","heart","oval","diamond"]},{"ids":["triangle","star","heart","oval","diamond","rect","cross"]},{"ids":["circle","square","heart","oval","rect","cross","crescent"]},{"ids":["circle","square","triangle","star","heart","oval","diamond","rect"]},{"ids":["triangle","star","heart","oval","diamond","rect","cross","crescent"]},{"ids":["circle","square","triangle","heart","diamond","rect","cross","crescent"]},{"ids":["circle","square","triangle","star","heart","oval","diamond","rect"]}],"animal":[{"ids":["dog","cat","chick"]},{"ids":["dog","cat","chick","cow"]},{"ids":["dog","cat","frog","duck"]},{"ids":["dog","cat","chick","cow","frog"]},{"ids":["dog","cat","frog","duck","bear"]},{"ids":["chick","cow","frog","duck","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck"]},{"ids":["cat","chick","cow","frog","duck","bear"]},{"ids":["dog","chick","cow","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear"]},{"ids":["cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]}],"emotion":[{"ids":["happy","sad"]},{"ids":["happy","sad","angry"]},{"ids":["happy","sad","angry","surprise"]},{"ids":["happy","sad","angry","surprise","scared"]},{"ids":["happy","sad","angry","surprise","scared","sleepy"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]}],"sticker":[{"ids":["s1","s2","s3"]},{"ids":["s1","s2","s3","s4"]},{"ids":["s2","s3","s4","s5"]},{"ids":["s1","s2","s3","s4","s5"]},{"ids":["s3","s4","s5","s6","s7"]},{"ids":["s1","s2","s4","s5","s6"]},{"ids":["s1","s2","s3","s4","s5","s6"]},{"ids":["s2","s3","s4","s5","s6","s7"]},{"ids":["s1","s3","s5","s6","s7","s8"]},{"ids":["s1","s2","s3","s4","s5","s6","s7"]},{"ids":["s2","s4","s5","s6","s7","s8","s9"]},{"ids":["s1","s3","s5","s7","s8","s9","s10"]},{"ids":["s1","s2","s3","s4","s5","s6","s7","s8"]},{"ids":["s2","s3","s4","s5","s6","s7","s8","s9"]},{"ids":["s1","s3","s4","s6","s7","s8","s9","s10"]},{"ids":["s1","s2","s3","s5","s6","s8","s9","s10"]}],"beads":[["r","y","b"],["r","y","b","g"],["r","g","r","b"],["y","b","y","g"],["r","y","b","g","p"],["r","r","y","b","g"],["b","g","b","p","y"],["r","y","g","b","r","p"],["y","b","r","g","b","p"],["r","p","y","g","b","r"],["g","r","b","y","p","g"],["b","y","p","r","g","b"],["r","r","b","b","y","g"],["p","y","b","g","r","p"],["y","g","r","p","b","y"],["r","b","g","y","p","b"]],"song":[3,3,4,4,4,4,5,5,5,5,6,6,6,6,6,6],"number":[[2,3],[2,3,4],[3,4],[2,4,5],[3,4,5],[4,5],[2,3,4,5],[4,5,6],[3,4,5,6],[2,5,6],[4,5,6],[3,4,5],[2,4,6],[5,6],[3,5,6],[4,5,6]],"seek":[{"t":1,"pool":6},{"t":1,"pool":8},{"t":1,"pool":8},{"t":2,"pool":8},{"t":2,"pool":10},{"t":2,"pool":10},{"t":2,"pool":12},{"t":2,"pool":12},{"t":3,"pool":10},{"t":3,"pool":12},{"t":3,"pool":12},{"t":3,"pool":14},{"t":3,"pool":14},{"t":3,"pool":16},{"t":3,"pool":16},{"t":3,"pool":16}],"trace":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"pen":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"hanzi":[{"ids":["h1"]},{"ids":["h2"]},{"ids":["h3"]},{"ids":["h4"]},{"ids":["h5"]},{"ids":["h6"]},{"ids":["h7"]},{"ids":["h8"]},{"ids":["h9"]},{"ids":["h10","h11"]},{"ids":["h12","h13"]},{"ids":["h14","h15"]},{"ids":["h16","h17"]},{"ids":["h18","h19"]},{"ids":["h20","h21"]},{"ids":["h22","h23"]}]},"levelMeta":{}};
+const CFG_KEY='xydy_cfg_v1';
+const GAME_URL='index.html';
+let CFG=null;
+const CATS=['认知','语言','动作','情绪','观察'];
+const BGS=['coral','blue','green','yellow','purple','cyan'];
+const BGHEX={coral:'#FF8A65',blue:'#64B5F6',green:'#81C784',yellow:'#FFD54F',purple:'#BA68C8',cyan:'#4DD0E1'};
+/* 计数型关卡游戏（每关取N项或按ids） */
+const COUNT_GAMES=['color','shape','animal','emotion','sticker','hanzi'];
+/* 内容字段定义 */
+const META={
+  color:{title:'颜色配对',fields:[{k:'n',label:'名称'},{k:'c',label:'颜色',type:'color'}]},
+  shape:{title:'形状找家',fields:[{k:'n',label:'名称'},{k:'html',label:'符号'},{k:'c',label:'颜色',type:'color'}]},
+  animal:{title:'动物的叫声',fields:[{k:'e',label:'图标'},{k:'n',label:'名称'},{k:'cry',label:'叫声词'},{k:'voice',label:'合成音色',type:'select',opts:['dog','cat','chick','cow','frog','duck']}],audio:true},
+  emotion:{title:'表情猜猜',fields:[{k:'e',label:'表情'},{k:'n',label:'名称'},{k:'c',label:'底色',type:'color'}]},
+  sticker:{title:'贴贴乐',fields:[{k:'e',label:'贴纸'},{k:'c',label:'颜色',type:'color'}]},
+  beads:{title:'串珠子',beads:true},
+  song:{title:'儿歌律动',acts:true},
+  seek:{title:'找一找',seek:true},
+  pen:{title:'控笔练习',pen:true},
+  hanzi:{title:'汉字描红',stroke:true,fields:[{k:'c',label:'汉字'}]},
+  trace:{title:'描一描',trace:true}
+};
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1700)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(id){const e=document.getElementById(id);return e?e.value:''}
+/* 结构迁移：与用户端一致，老存档补齐新版内容与关卡。幂等：看数据是否缺，不单靠版本号 */
+function seedNeedsMigrate(cfg){
+  if(!cfg||typeof cfg!=='object')return false;
+  const lv=cfg.levels||{}, ct=cfg.content||{};
+  for(const g in DEFAULT_SEED.levels){const c=lv[g],d=DEFAULT_SEED.levels[g];if(Array.isArray(d)&&(!Array.isArray(c)||c.length<d.length))return true;}
+  const colArr=ct.color;
+  if(Array.isArray(colArr)&&colArr.some(it=>it&&it.id&&!it.say))return true;
+  for(const g in DEFAULT_SEED.content){
+    const d=DEFAULT_SEED.content[g], c=ct[g];
+    if(Array.isArray(d)){if(!Array.isArray(c))return true;const has=new Set(c.map(x=>x&&x.id));if(d.some(it=>!has.has(it.id)))return true;}
+  }
+  return false;
+}
+function migrateCfg(cfg){
+  if(!cfg||typeof cfg!=='object')return cfg;
+  if((cfg.__v||1)>=4&&!seedNeedsMigrate(cfg))return cfg;
+  cfg.content=cfg.content||{};cfg.levels=cfg.levels||{};
+  Object.keys(DEFAULT_SEED.content).forEach(g=>{
+    const def=DEFAULT_SEED.content[g], cur=cfg.content[g];
+    if(Array.isArray(def)&&Array.isArray(cur)){
+      const has=new Set(cur.map(x=>x&&x.id));
+      def.forEach(it=>{if(!has.has(it.id))cur.push(JSON.parse(JSON.stringify(it)));});
+    }else if(!Array.isArray(def)&&def&&typeof def==='object'){
+      const o=cur&&typeof cur==='object'?cur:{};
+      Object.keys(def).forEach(k=>{
+        if(Array.isArray(def[k])){const arr=Array.isArray(o[k])?o[k]:[];const has=new Set(arr.map(x=>x&&(x.id||x)));
+          def[k].forEach(it=>{const key=it&&(it.id||it);if(!has.has(key))arr.push(JSON.parse(JSON.stringify(it)));});o[k]=arr;}
+        else if(o[k]===undefined)o[k]=JSON.parse(JSON.stringify(def[k]));
+      });
+      cfg.content[g]=o;
+    }
+  });
+  if(Array.isArray(cfg.games)){
+    const have=new Set(cfg.games.map(g=>g&&g.id));
+    (DEFAULT_SEED.games||[]).forEach((g,gi)=>{
+      if(have.has(g.id))return;
+      let at=0;
+      for(let k=gi-1;k>=0;k--){const prev=(DEFAULT_SEED.games[k]||{}).id;const idx=cfg.games.findIndex(x=>x&&x.id===prev);if(idx>=0){at=idx+1;break;}}
+      cfg.games.splice(at,0,JSON.parse(JSON.stringify(g)));
+    });
+  }
+  Object.keys(DEFAULT_SEED.levels).forEach(g=>{
+    const def=DEFAULT_SEED.levels[g], cur=cfg.levels[g];
+    if(Array.isArray(def)&&(!Array.isArray(cur)||cur.length<def.length))cfg.levels[g]=JSON.parse(JSON.stringify(def));
+  });
+  if((cfg.__v||1)<3){["color","shape"].forEach(g=>{if(Array.isArray(DEFAULT_SEED.levels[g]))cfg.levels[g]=JSON.parse(JSON.stringify(DEFAULT_SEED.levels[g]));});}
+  if((cfg.__v||1)<4){const def=DEFAULT_SEED.content.color||[];(cfg.content.color||[]).forEach(it=>{const d=def.find(x=>x.id===it.id);if(!d)return;if(!it.e&&d.e)it.e=d.e;if(!it.obj&&d.obj)it.obj=d.obj;if(!it.say&&d.say)it.say=d.say;});}
+  cfg.__v=4;
+  return cfg;
+}
+function load(){try{CFG=JSON.parse(localStorage.getItem(CFG_KEY)||'null')}catch(e){CFG=null}if(!CFG){CFG=JSON.parse(JSON.stringify(DEFAULT_SEED));save()}else{const before=JSON.stringify(CFG);CFG=migrateCfg(CFG);if(JSON.stringify(CFG)!==before)save()}return true}
+function save(){try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG));return true}
+  catch(e){const kb=Math.round(JSON.stringify(CFG).length/1024);toast('保存失败：配置 '+kb+'KB 超出浏览器存储上限（约 5MB）。建议：删减音频/笔顺数据，或分批配置');return false}}
+
+/* 关卡统一读取：返回数组；每项可能是 number 或 {ids:[...]} 或游戏特有对象 */
+function lvList(gid){return CFG.levels[gid]||[]}
+function lvCount(gid,i){const lv=lvList(gid)[i];if(typeof lv==='number')return lv;if(lv&&Array.isArray(lv.ids))return lv.ids.length;if(lv&&typeof lv.count==='number')return lv.count;return 0}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  ['games','config','data'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  const H={games:['游戏与上架','配置名称、图标、分类与是否显示'],config:['内容与关卡','为每关挑选内容、复制关卡、上传声音'],data:['导入 / 导出','备份与迁移配置']}[b.dataset.tab];
+  document.getElementById('hTitle').textContent=H[0];document.getElementById('hSub').textContent=H[1];
+  if(b.dataset.tab==='data'){document.getElementById('exportArea').value=JSON.stringify(CFG,null,2);renderSaveInfo();renderArchive();}
+  if(b.dataset.tab==='config')initConfig();
+});
+
+/* ===== 游戏与上架 ===== */
+function renderGames(){
+  const el=document.getElementById('gameList');el.innerHTML='';
+  CFG.games.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='gcard';
+    d.innerHTML=`<div class="gi" style="background:${BGHEX[g.bg]}22">${g.emoji}</div>
+      <div class="gn"><b>${esc(g.name)}</b> <span class="mini">· ${g.id}</span><p>${esc(g.goals||'')}</p></div>
+      <div class="grow"><span class="cat">${g.cat}</span>
+        <div class="toggle ${g.on!==false?'on':''}" title="是否显示"></div>
+        <button class="btn ghost sm" data-up="${i}" title="上移">↑</button><button class="btn ghost sm" data-down="${i}" title="下移">↓</button><button class="btn ghost sm" data-edit="${i}">编辑</button></div>`;
+    d.querySelector('.toggle').onclick=()=>{g.on=g.on===false;d.querySelector('.toggle').classList.toggle('on',g.on!==false)};
+    d.querySelector('[data-up]').onclick=()=>moveGame(i,-1);d.querySelector('[data-down]').onclick=()=>moveGame(i,1);
+    d.querySelector('[data-edit]').onclick=()=>editGame(i);
+    el.appendChild(d);
+  });
+}
+function moveGame(i,dir){const j=i+dir;if(j<0||j>=CFG.games.length)return;const t=CFG.games[i];CFG.games[i]=CFG.games[j];CFG.games[j]=t;renderGames();toast('已移动（记得保存）')}
+let editingGame=null;
+function editGame(i){
+  editingGame=i;const g=CFG.games[i];
+  let panel=document.getElementById('gameEdit');
+  if(!panel){panel=document.createElement('div');panel.id='gameEdit';panel.className='panel';const gl=document.getElementById('gameList');gl.parentNode.insertBefore(panel,gl.parentNode.firstChild);}
+  panel.innerHTML=`<h2>编辑：${esc(g.name)}</h2><div class="sub">修改展示信息</div>
+    <div class="grid2">
+      <div><label class="f">名称</label><input id="eg_name" value="${esc(g.name)}"></div>
+      <div><label class="f">图标 emoji</label><input id="eg_emoji" value="${esc(g.emoji)}"></div>
+      <div><label class="f">分类</label><select id="eg_cat">${CATS.map(c=>`<option ${c===g.cat?'selected':''}>${c}</option>`).join('')}</select></div>
+      <div><label class="f">主题色</label><select id="eg_bg">${BGS.map(b=>`<option value="${b}" ${b===g.bg?'selected':''}>${b}</option>`).join('')}</select></div>
+      <div><label class="f">成长目标（短）</label><input id="eg_goals" value="${esc(g.goals||'')}"></div>
+      <div><label class="f">时长</label><input id="eg_time" value="${esc(g.time||'3分钟')}"></div>
+    </div>
+    <div class="acts" style="margin-top:12px"><button class="btn ghost sm" onclick="closeEdit()">取消</button><button class="btn primary sm" onclick="applyGame()">应用</button></div>`;
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function applyGame(){const g=CFG.games[editingGame];g.name=val('eg_name');g.emoji=val('eg_emoji');g.cat=val('eg_cat');g.bg=val('eg_bg');g.goals=val('eg_goals');g.time=val('eg_time');closeEdit();renderGames();toast('已应用（记得保存）')}
+function closeEdit(){const p=document.getElementById('gameEdit');if(p)p.remove()}
+
+/* ===== 内容与关卡（合并） ===== */
+const configable=['color','shape','animal','emotion','sticker','beads','song','seek','trace','pen','number','hanzi'];
+function initConfig(){
+  const sel=document.getElementById('cfgGame');
+  if(!sel.options.length){
+    sel.innerHTML=configable.map(id=>{const g=CFG.games.find(x=>x.id===id);return `<option value="${id}">${g?g.emoji+' '+esc(g.name):id}</option>`}).join('');
+  }
+  renderConfig();
+}
+function renderConfig(){
+  const gid=document.getElementById('cfgGame').value;
+  const panel=document.getElementById('cfgPanel');
+  const tip=document.getElementById('cfgTip');
+  const g=CFG.games.find(x=>x.id===gid);
+  if(COUNT_GAMES.includes(gid)){
+    tip.textContent=(gid==='hanzi')?'汉字描红：内容库填汉字，每关勾选这一关要练的字；点「复制并新增关卡」加关。目前带笔顺数据（可描红）的字：一二三四五六七八九十人口手大小上下山水火木日月；其它字会以静态示范显示、不可描红。':'连线配对：每关可从内容库挑选若干项；点「复制并新增关卡」快速加关';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='number'){
+    tip.textContent='数字探险：每关由若干轮组成，每轮设置小鸭子数量（2–6）';
+    panel.innerHTML=numberEditor(gid);
+  }else if(gid==='animal'){
+    tip.textContent='听声选图：可为每只动物上传自定义叫声（本地保存）';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='emotion'){
+    tip.textContent='看表情选情绪：每关挑选内容';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='beads'){
+    tip.textContent='串珠子：编辑珠子池 + 每关图案（用珠子 id 字母，如 r y b）';
+    panel.innerHTML=beadsEditor(gid);
+  }else if(gid==='song'){
+    tip.textContent='儿歌律动：编辑动作卡 + 每关动作数量';
+    panel.innerHTML=actsEditor(gid);
+  }else if(gid==='seek'){
+    tip.textContent='找一找：编辑目标/装饰 + 每关目标数与物品数';
+    panel.innerHTML=seekEditor(gid);
+  }else if(gid==='trace'){
+    tip.textContent='描一描：形状库（SVG 路径，通常不用改）+ 每关形状序号';
+    panel.innerHTML=traceEditor(gid);
+  }else if(gid==='pen'){
+    tip.textContent='控笔练习：每个形状可设「直线(按平直度打分)/曲线」；每关形状序号';
+    panel.innerHTML=penEditor(gid);
+  }
+  panel.insertAdjacentHTML('beforeend', levelMetaPanel(gid));
+  bindLevelMeta();
+  initPreview(gid);
+}
+
+/* --- 内容编辑器（计数型游戏） --- */
+function contentEditor(gid){
+  const m=META[gid];const list=CFG.content[gid]||[];
+  const fields=m.fields;
+  const cols=`44px ${fields.map(f=>f.type==='color'?'42px':'1fr').join(' ')} ${m.audio?'90px ':''}${m.stroke?'86px ':''}40px`;
+  let html=`<div class="panel"><h2>① 内容库 · ${m.title}</h2><div class="sub">共 ${list.length} 项（可增删改）${m.stroke?'　·　填字后点「抓笔顺」即可描红':''}</div>
+    ${m.stroke?'<div class="acts" style="margin:6px 0 10px"><button class="btn blue sm" onclick="fetchAllStrokes()">⚡ 一键存入所有字的笔顺</button><span class="mini" style="margin-left:8px">填入字后点一下，即可描红（数据存进配置，换设备不丢）</span></div>':''}
+    <div class="ctable" style="--cols:${cols}">
+      <div class="ctrow head" style="grid-template-columns:${cols}"><span>#</span>${fields.map(f=>`<span>${f.label}</span>`).join('')}${m.audio?'<span>声音</span>':''}${m.stroke?'<span>笔顺</span>':''}<span></span></div>`;
+  list.forEach((it,idx)=>{
+    let cells=`<span class="emc">${idx+1}</span>`;
+    fields.forEach(f=>{
+      if(f.type==='color')cells+=`<input type="color" class="sw" data-i="${idx}" data-k="${f.k}" value="${it[f.k]||'#FF8A65'}">`;
+      else if(f.type==='select')cells+=`<select data-i="${idx}" data-k="${f.k}">${f.opts.map(o=>`<option ${o===it[f.k]?'selected':''}>${o}</option>`).join('')}</select>`;
+      else cells+=`<input data-i="${idx}" data-k="${f.k}" value="${esc(it[f.k]||'')}" placeholder="${f.label}">`;
+    });
+    if(m.audio){
+      const has=it.audio;
+      cells+=`<div style="display:flex;flex-direction:column;gap:3px">
+        <label class="btn ghost sm up-audio" style="cursor:pointer;text-align:center">${has?'✔ 已上传':'⬆ 上传'}<input type="file" accept="audio/*" style="display:none" data-up="${idx}"></label>
+        ${has?`<button class="btn danger sm" style="font-size:10px;padding:2px 4px" onclick="clearAudio(${idx})">移除</button>`:''}
+      </div>`;
+    }
+    if(m.stroke){
+      const st=strokeStatus(it);
+      cells+=`<div style="display:flex;flex-direction:column;gap:3px">
+        <button class="btn ${st.ok?'ghost':'blue'} sm" style="font-size:10px;padding:3px 4px" data-stroke="${idx}" ${st.ok&&!st.needFetch?'disabled':''}>${st.label}</button>
+        ${st.ok&&st.fetched?`<button class="btn danger sm" style="font-size:10px;padding:2px 4px" onclick="clearStroke(${idx})">移除</button>`:''}
+      </div>`;
+    }
+    cells+=`<button class="btn danger sm" onclick="delContent('${gid}',${idx})">删</button>`;
+    html+=`<div class="ctrow" style="grid-template-columns:${cols}">${cells}</div>`;
+  });
+  html+=`</div><button class="btn ghost sm" style="margin-top:8px" onclick="addContent('${gid}')">＋ 添加内容</button></div>`;
+  // bind after insert
+  setTimeout(()=>bindContentInputs(gid),0);
+  return html;
+}
+/* 笔顺数据状态：已存配置 / 内置 / 需抓取 */
+function strokeStatus(it){
+  const ch=(it&&it.c||'').trim();
+  if(!ch)return {ok:false,label:'先填字'};
+  if(it.data&&it.data.strokes)return {ok:true,label:'✔ 已存配置',fetched:true};
+  if(window.HANZI_DATA&&window.HANZI_DATA[ch])return {ok:true,label:'✔ 内置'};
+  return {ok:false,label:'抓笔顺',needFetch:true};
+}
+const STROKE_CDN='https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/';
+async function fetchStroke(ch){
+  const r=await fetch(STROKE_CDN+encodeURIComponent(ch)+'.json',{cache:'force-cache'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  if(!d||!d.strokes||!d.strokes.length)throw new Error('无笔画数据');
+  return d;
+}
+function fetchAllStrokes(){
+  const list=CFG.content.hanzi||[];
+  const need=list.filter(it=>{const ch=(it.c||'').trim();return ch&&!(it.data&&it.data.strokes);});
+  if(!need.length){toast('所有字都已存进配置（换设备也不会丢）');return;}
+  const btn=event&&event.target; if(btn){btn.disabled=true;btn.textContent='抓取中… 0/'+need.length;}
+  let done=0,fail=0,failList=[];
+  (async()=>{
+    for(const it of need){
+      const ch=(it.c||'').trim();
+      try{
+        /* 优先用内置库（快、无需网络），否则从 CDN 抓 */
+        const builtin=window.HANZI_DATA&&window.HANZI_DATA[ch];
+        if(builtin&&builtin.strokes)it.data=JSON.parse(JSON.stringify(builtin));
+        else it.data=await fetchStroke(ch);
+        done++;
+      }catch(e){fail++;failList.push(ch);}
+      if(btn)btn.textContent='抓取中… '+(done+fail)+'/'+need.length;
+    }
+    renderConfig();
+    toast(fail?('完成：'+done+' 个已存入配置；'+fail+' 个失败（'+failList.slice(0,5).join('')+'…）'):('已把 '+done+' 个字的笔顺存入配置（记得保存）'));
+  })();
+}
+function clearStroke(i){const it=CFG.content.hanzi[i];delete it.data;renderConfig();toast('已移除配置中的笔顺数据')}
+function bindContentInputs(gid){
+  const list=CFG.content[gid]||[];
+  document.querySelectorAll('#cfgPanel [data-k][data-i]').forEach(inp=>{
+    const h=()=>{const it=list[+inp.dataset.i];if(it)it[inp.dataset.k]=inp.value};
+    inp.oninput=inp.onchange=h;
+  });
+  document.querySelectorAll('#cfgPanel [data-up]').forEach(f=>{
+    f.onchange=()=>{const file=f.files[0];if(!file)return;if(file.size>2.5*1024*1024){toast('音频太大（>2.5MB），请压缩后再传');return}
+      const r=new FileReader();r.onload=()=>{list[+f.dataset.up].audio=r.result;renderConfig();toast('声音已上传（记得保存）')};r.readAsDataURL(file)};
+  });
+  /* 汉字：填字后自动尝试抓笔顺（失焦时，避免每敲一下就请求） */
+  document.querySelectorAll('#cfgPanel [data-stroke]').forEach(b=>{
+    b.onclick=async()=>{
+      const it=list[+b.dataset.stroke];const ch=(it&&it.c||'').trim();
+      if(!ch){toast('请先填汉字');return;}
+      b.disabled=true;b.textContent='抓取中…';
+      try{it.data=await fetchStroke(ch);renderConfig();toast('「'+ch+'」笔顺已获取（记得保存）');}
+      catch(e){b.disabled=false;b.textContent='抓笔顺';toast('抓取失败：'+(e.message||e)+'（检查网络/字是否正确）');}
+    };
+  });
+  document.querySelectorAll('#cfgPanel [data-k="c"][data-i]').forEach(inp=>{
+    inp.addEventListener('blur',async()=>{
+      const it=list[+inp.dataset.i];const ch=(it&&it.c||'').trim();
+      if(!ch||(it.data&&it.data.strokes))return;
+      if(window.HANZI_DATA&&window.HANZI_DATA[ch])return;
+      try{it.data=await fetchStroke(ch);renderConfig();toast('已自动获取「'+ch+'」的笔顺（记得保存）');}catch(e){}
+    });
+  });
+}
+function clearAudio(i){const list=CFG.content.animal;delete list[i].audio;renderConfig()}
+function addContent(gid){
+  const list=CFG.content[gid];const tpl=JSON.parse(JSON.stringify(list[list.length-1]||{}));
+  tpl.id='n'+Date.now().toString(36);
+  if(gid==='color'){tpl.n='新颜色';tpl.c='#9CCC65'}
+  if(gid==='shape'){tpl.n='新形状';tpl.html='';tpl.c='#9CCC65'}
+  if(gid==='animal'){tpl.e='🐾';tpl.n='新动物';tpl.cry='叫声';tpl.voice='dog'}
+  if(gid==='emotion'){tpl.e='🙂';tpl.n='新情绪';tpl.c='#FFD54F'}
+  if(gid==='sticker'){tpl.e='⭐';tpl.c='#FFD54F'}
+  if(gid==='hanzi'){tpl.c=''}   /* 汉字留空，避免复制出重复字 */
+  list.push(tpl);renderConfig();
+  if(gid==='hanzi')toast('已添加一行，请填汉字（仅带笔顺数据的字可描红）');
+}
+function delContent(gid,idx){const list=CFG.content[gid];if(list.length<=2){toast('至少保留 2 项');return}list.splice(idx,1);renderConfig()}
+
+/* --- 关卡编辑器（计数型：每关选内容 + 复制新增） --- */
+function levelsEditor(gid,withContent){
+  const list=CFG.content[gid]||[];const lv=lvList(gid);
+  let html=`<div class="panel"><h2>② 关卡 · 每关内容</h2><div class="sub">共 ${lv.length} 关。勾选该关参与的内容。</div>`;
+  lv.forEach((L,i)=>{
+    const lobj=(L&&typeof L==='object'&&!Array.isArray(L))?L:null;
+    const chosen=lobj&&Array.isArray(lobj.ids)?lobj.ids:(typeof L==='number'?list.slice(0,L).map(x=>x.id):list.map(x=>x.id));
+    html+=`<div class="lvcard">
+      <div class="lvhead"><b>第 ${i+1} 关</b><span class="cnt">${chosen.length} 项</span>
+        <button class="btn ghost sm" onclick="copyLevel('${gid}',${i})">⧉ 复制并新增</button>
+        <button class="btn danger sm" onclick="delLevel('${gid}',${i})">删</button></div>
+      <div class="pick">`;
+    list.forEach(it=>{
+      const on=chosen.includes(it.id);
+      const label=it.n||it.e||it.id;
+      html+=`<label class="${on?'on':''}"><input type="checkbox" data-g="${gid}" data-lv="${i}" data-id="${it.id}" ${on?'checked':''}>${esc(it.e||'')} ${esc(label)}</label>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevel('${gid}')">＋ 新增空关卡</button></div>`;
+  setTimeout(()=>{
+    document.querySelectorAll('#cfgPanel .pick input[data-g]').forEach(cb=>cb.onchange=()=>{
+      const g=cb.dataset.g,li=+cb.dataset.lv,ids=[];
+      document.querySelectorAll(`#cfgPanel .pick input[data-g="${g}"][data-lv="${li}"]`).forEach(x=>{if(x.checked)ids.push(x.dataset.id)});
+      const arr=CFG.levels[g];
+      arr[li]=(arr[li]&&typeof arr[li]==='object'&&!Array.isArray(arr[li]))?{...arr[li],ids}:{ids};
+      cb.closest('label').classList.toggle('on',cb.checked);
+      // 更新计数显示
+      const card=cb.closest('.lvcard');card.querySelector('.cnt').textContent=ids.length+' 项';
+    });
+  },0);
+  return html;
+}
+function copyLevel(gid,i){
+  const arr=CFG.levels[gid];const src=arr[i];
+  arr.splice(i+1,0,JSON.parse(JSON.stringify(src)));
+  renderConfig();toast('已复制，新增为第 '+(i+2)+' 关');
+}
+function addLevel(gid){const arr=CFG.levels[gid];const last=arr[arr.length-1];arr.push(JSON.parse(JSON.stringify(last||[])));renderConfig()}
+function delLevel(gid,i){const arr=CFG.levels[gid];if(arr.length<=1){toast('至少 1 关');return}arr.splice(i,1);renderConfig()}
+
+/* --- 串珠子 --- */
+function beadsEditor(gid){
+  const pool=CFG.content.beads||[];const lv=lvList(gid);
+  let html=`<div class="panel"><h2>① 珠子池</h2><div class="sub">可增删改珠子（id 用于图案配置）</div><div class="ctable"><div class="ctrow head" style="grid-template-columns:50px 1fr 60px 1fr 40px"><span>id</span><span>emoji</span><span>颜色</span><span>说明</span><span></span></div>`;
+  pool.forEach((b,idx)=>{
+    html+=`<div class="ctrow" style="grid-template-columns:50px 1fr 60px 1fr 40px">
+      <input data-p="beads" data-i="${idx}" data-k="id" value="${esc(b.id)}" maxlength="2">
+      <input data-p="beads" data-i="${idx}" data-k="e" value="${esc(b.e)}">
+      <input type="color" class="sw" data-p="beads" data-i="${idx}" data-k="c" value="${b.c||'#FF6B6B'}">
+      <span class="mini">${esc(b.id)}</span>
+      <button class="btn danger sm" onclick="delPool('beads',${idx})">删</button></div>`;
+  });
+  html+=`</div><button class="btn ghost sm" style="margin-top:8px" onclick="addPool('beads')">＋ 添加珠子</button></div>`;
+  html+=`<div class="panel"><h2>② 关卡图案</h2><div class="sub">用珠子 id 空格分隔，如 r y b</div>`;
+  lv.forEach((pat,i)=>{
+    const s=Array.isArray(pat)?pat.join(' '):'';
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b>
+      <button class="btn ghost sm" onclick="copyLevelRaw('beads',${i})">⧉ 复制并新增</button>
+      <button class="btn danger sm" onclick="delLevel('${gid}',${i})">删</button></div>
+      <input data-raw="beads" data-i="${i}" value="${esc(s)}" placeholder="r y b"></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevelRaw('beads')">＋ 新增关卡</button></div>`;
+  setTimeout(bindPoolInputs,0);
+  return html;
+}
+function bindPoolInputs(){
+  document.querySelectorAll('#cfgPanel [data-p]').forEach(inp=>{
+    inp.oninput=inp.onchange=()=>{const arr=CFG.content[inp.dataset.p];const it=arr[+inp.dataset.i];if(it)it[inp.dataset.k]=inp.value};
+  });
+  document.querySelectorAll('#cfgPanel [data-raw]').forEach(inp=>{
+    inp.oninput=()=>{const arr=CFG.levels[inp.dataset.raw];arr[+inp.dataset.i]=inp.value.split(/[\s,，]+/).filter(Boolean)};
+  });
+}
+function addPool(p){CFG.content[p].push({id:'n'+Date.now().toString(36).slice(-2),e:'⚪',c:'#CCCCCC'});renderConfig()}
+function delPool(p,i){const a=CFG.content[p];if(a.length<=2){toast('至少 2 个');return}a.splice(i,1);renderConfig()}
+function copyLevelRaw(gid,i){const arr=CFG.levels[gid];arr.splice(i+1,0,JSON.parse(JSON.stringify(arr[i])));renderConfig();toast('已复制')}
+function addLevelRaw(gid){const arr=CFG.levels[gid];arr.push(arr[arr.length-1]?JSON.parse(JSON.stringify(arr[arr.length-1])):['r','y','b']);renderConfig()}
+
+/* --- 儿歌动作 --- */
+function actsEditor(gid){
+  const acts=CFG.content.song.acts;const lv=lvList(gid);
+  let html=`<div class="panel"><h2>① 动作卡</h2><div class="sub">宝宝跟音乐做的动作</div><div class="ctable"><div class="ctrow head" style="grid-template-columns:44px 1fr 1fr 1fr 40px"><span>#</span><span>图标</span><span>名称</span><span>音效</span><span></span></div>`;
+  acts.forEach((a,i)=>{
+    html+=`<div class="ctrow" style="grid-template-columns:44px 1fr 1fr 1fr 40px"><span class="emc">${i+1}</span>
+      <input data-p="song.acts" data-i="${i}" data-k="e" value="${esc(a.e)}">
+      <input data-p="song.acts" data-i="${i}" data-k="n" value="${esc(a.n)}">
+      <select data-p="song.acts" data-i="${i}" data-k="sound">${['clap','stomp','spin','nod'].map(s=>`<option ${s===a.sound?'selected':''}>${s}</option>`).join('')}</select>
+      <button class="btn danger sm" onclick="delAct(${i})">删</button></div>`;
+  });
+  html+=`</div><button class="btn ghost sm" style="margin-top:8px" onclick="addAct()">＋ 添加动作</button></div>`;
+  html+=`<div class="panel"><h2>② 关卡 · 动作数量</h2><div class="sub">每关要跟几个动作</div>`;
+  lv.forEach((n,i)=>{
+    const v=typeof n==='number'?n:(n.count||3);
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b><span class="mini">动作数</span><input type="number" min="1" max="10" value="${v}" data-lvn="song" data-i="${i}" style="max-width:80px"><button class="btn ghost sm" onclick="copyLevelRaw('song',${i})">⧉ 复制并新增</button><button class="btn danger sm" onclick="delLevel('song',${i})">删</button></div></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevelRaw('song')">＋ 新增关卡</button></div>`;
+  setTimeout(()=>{
+    document.querySelectorAll('#cfgPanel [data-p="song.acts"]').forEach(inp=>inp.oninput=inp.onchange=()=>{CFG.content.song.acts[+inp.dataset.i][inp.dataset.k]=inp.value});
+    document.querySelectorAll('#cfgPanel [data-lvn="song"]').forEach(inp=>inp.oninput=()=>{const v=Math.max(1,parseInt(inp.value)||1);const L=CFG.levels.song[+inp.dataset.i];CFG.levels.song[+inp.dataset.i]=(L&&typeof L==='object'&&!Array.isArray(L))?{...L,count:v}:v});
+  },0);
+  return html;
+}
+function addAct(){CFG.content.song.acts.push({id:'a'+Date.now().toString(36),e:'👍',n:'新动作',sound:'clap'});renderConfig()}
+function delAct(i){const a=CFG.content.song.acts;if(a.length<=2){toast('至少 2 个');return}a.splice(i,1);renderConfig()}
+
+/* --- 找一找 --- */
+function seekEditor(gid){
+  const s=CFG.content.seek;const lv=lvList(gid);
+  let html=`<div class="panel"><h2>① 目标与装饰</h2>
+    <label class="f">要找的目标（emoji，空格/逗号分隔）</label><input id="seek_t" value="${esc((s.targets||[]).join(' '))}">
+    <label class="f">干扰装饰</label><input id="seek_d" value="${esc((s.decor||[]).join(' '))}">
+    <div class="acts" style="margin-top:10px"><button class="btn primary sm" onclick="saveSeek()">应用</button></div></div>`;
+  html+=`<div class="panel"><h2>② 关卡</h2><div class="sub">目标数=本关找几个；物品数=花园放几个</div>`;
+  lv.forEach((o,i)=>{
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b><span class="mini">目标</span><input type="number" min="1" value="${o.t||1}" data-sk="t" data-i="${i}" style="max-width:70px"><span class="mini">物品</span><input type="number" min="4" value="${o.pool||8}" data-sk="pool" data-i="${i}" style="max-width:70px"><button class="btn ghost sm" onclick="copyLevelRaw('seek',${i})">⧉ 复制并新增</button><button class="btn danger sm" onclick="delLevel('seek',${i})">删</button></div></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevelRaw('seek')">＋ 新增关卡</button></div>`;
+  setTimeout(()=>{document.querySelectorAll('#cfgPanel [data-sk]').forEach(inp=>inp.oninput=()=>{const L=CFG.levels.seek[+inp.dataset.i];if(L)L[inp.dataset.sk]=Math.max(1,parseInt(inp.value)||1)})},0);
+  return html;
+}
+function saveSeek(){CFG.content.seek={targets:val('seek_t').split(/[\s,，]+/).filter(Boolean),decor:val('seek_d').split(/[\s,，]+/).filter(Boolean)};toast('已应用（记得保存）')}
+
+/* --- 描一描 --- */
+function traceEditor(gid){
+  const shapes=CFG.content.trace||[];const lv=lvList(gid);
+  let html=`<div class="panel"><h2>① 形状库</h2><div class="sub">SVG 路径（高级，一般不改）</div><div class="ctable"><div class="ctrow head" style="grid-template-columns:44px 1fr 2fr"><span>#</span><span>名称</span><span>路径 d</span></div>`;
+  shapes.forEach((t,i)=>{
+    html+=`<div class="ctrow" style="grid-template-columns:44px 1fr 2fr"><span class="emc">${i+1}</span>
+      <input data-p="trace" data-i="${i}" data-k="name" value="${esc(t.name)}">
+      <textarea data-p="trace" data-i="${i}" data-k="d" style="font-family:monospace;font-size:11px">${esc(t.d)}</textarea></div>`;
+  });
+  html+=`</div></div>`;
+  html+=`<div class="panel"><h2>② 关卡 · 形状序号</h2><div class="sub">从 1 开始，对应上方形状</div>`;
+  lv.forEach((si,i)=>{
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b><input type="number" min="1" value="${(si|0)+1}" data-tr data-i="${i}" style="max-width:80px"><button class="btn ghost sm" onclick="copyLevelRaw('trace',${i})">⧉ 复制并新增</button><button class="btn danger sm" onclick="delLevel('trace',${i})">删</button></div></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevelRaw('trace')">＋ 新增关卡</button></div>`;
+  setTimeout(()=>{
+    document.querySelectorAll('#cfgPanel [data-p="trace"]').forEach(inp=>inp.oninput=()=>{CFG.content.trace[+inp.dataset.i][inp.dataset.k]=inp.value});
+    document.querySelectorAll('#cfgPanel [data-tr]').forEach(inp=>inp.oninput=()=>{CFG.levels.trace[+inp.dataset.i]=Math.max(0,(parseInt(inp.value)||1)-1)});
+  },0);
+  return html;
+}
+
+function penEditor(gid){
+  const shapes=CFG.content.pen||[];const lv=lvList(gid);
+  /* 常用形状模板见下方 TPL（家长点一下就能加，不用写 SVG 路径） */
+  let html=`<div class="panel"><h2>① 控笔形状库</h2>
+    <div class="sub">直线类按「平直度」打分（描得直=100 分，歪了扣分）；曲线类按「贴合 + 覆盖」打分。<br>
+    路径可手写，也可以点下面模板直接生成。</div>
+    <div class="pen-tpl">`;
+  for(const k in TPL){
+    html+=`<button class="btn ghost sm" onclick="penAddShape('${k}')">${k}</button>`;
+  }
+  html+=`</div>
+    <div class="ctable"><div class="ctrow head" style="grid-template-columns:44px 46px 1fr 84px 2fr 44px"><span>#</span><span>预览</span><span>名称</span><span>类型</span><span>路径 d</span><span></span></div>`;
+  shapes.forEach((t,i)=>{
+    html+=`<div class="ctrow" style="grid-template-columns:44px 46px 1fr 84px 2fr 44px"><span class="emc">${i+1}</span>
+      <svg class="pen-mini" viewBox="0 0 250 250"><path d="${esc(t.d)}"/></svg>
+      <input data-p="pen" data-i="${i}" data-k="name" value="${esc(t.name)}">
+      <select data-p="pen" data-i="${i}" data-k="kind"><option value="line" ${t.kind!=='curve'?'selected':''}>直线</option><option value="curve" ${t.kind==='curve'?'selected':''}>曲线</option></select>
+      <textarea data-p="pen" data-i="${i}" data-k="d" style="font-family:monospace;font-size:11px">${esc(t.d)}</textarea>
+      <button class="btn danger sm" onclick="penDelShape(${i})">删</button></div>`;
+  });
+  html+=`</div><button class="btn blue sm" onclick="penAddShape('')">＋ 空白形状</button></div>`;
+  html+=`<div class="panel"><h2>② 关卡 · 每关练哪个形状</h2><div class="sub">点下拉选形状，顺序就是练习顺序</div>`;
+  lv.forEach((si,i)=>{
+    let opts=shapes.map((t,j)=>`<option value="${j}" ${((si|0)===j)?'selected':''}>${esc(t.name||('形状'+(j+1)))}</option>`).join('');
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b><select data-penlv data-i="${i}" style="max-width:150px">${opts}</select>
+      <button class="btn ghost sm" onclick="copyLevelRaw('pen',${i})">⧉ 复制并新增</button><button class="btn danger sm" onclick="delLevel('pen',${i})">删</button></div></div>`;
+  });
+  html+=`<button class="btn blue sm" onclick="addLevelRaw('pen')">＋ 新增关卡</button></div>`;
+  setTimeout(()=>{
+    document.querySelectorAll('#cfgPanel [data-p="pen"]').forEach(inp=>{
+      const h=()=>{
+        CFG.content.pen[+inp.dataset.i][inp.dataset.k]=inp.value;
+        /* 改路径/类型时同步刷新预览缩略图 */
+        const row=inp.closest('.ctrow'), t=CFG.content.pen[+inp.dataset.i];
+        const mini=row&&row.querySelector('.pen-mini path');if(mini)mini.setAttribute('d',t.d||'');
+      };
+      inp.oninput=h;inp.onchange=h;
+    });
+    document.querySelectorAll('#cfgPanel [data-penlv]').forEach(sel=>sel.onchange=()=>{CFG.levels.pen[+sel.dataset.i]=Math.max(0,parseInt(sel.value)||0)});
+  },0);
+  return html;
+}
+/* 控笔形状模板（家长点一下就能加） */
+const TPL={
+  '横线':{name:'横线',d:'M45 125 L205 125',kind:'line'},
+  '竖线':{name:'竖线',d:'M125 45 L125 205',kind:'line'},
+  '斜线':{name:'斜线',d:'M60 60 L190 190',kind:'line'},
+  '折线':{name:'折线',d:'M52 178 L92 88 L132 178 L172 92',kind:'curve'},
+  '波浪线':{name:'波浪线',d:'M38 132 Q74 82 110 132 T182 132',kind:'curve'},
+  '圆形':{name:'圆形',d:'M125 125 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0',kind:'curve'},
+  '方框':{name:'方框',d:'M64 64 L186 64 L186 186 L64 186 Z',kind:'curve'},
+  '三角':{name:'三角',d:'M125 52 L196 192 L54 192 Z',kind:'curve'},
+  '十字':{name:'十字',d:'M125 56 L125 194 M56 125 L194 125',kind:'curve'},
+  '半圆':{name:'半圆',d:'M52 162 A73 73 0 0 1 198 162',kind:'curve'},
+  '心形':{name:'心形',d:'M125 196 C48 142 62 62 105 79 C117 84 125 94 125 101 C125 94 133 84 145 79 C188 62 202 142 125 196 Z',kind:'curve'},
+  '星形':{name:'星形',d:'M125 44 L149 108 L216 110 L163 150 L182 216 L125 177 L68 216 L87 150 L34 110 L101 108 Z',kind:'curve'},
+  '螺旋':{name:'螺旋',d:'M125 125 m0 -12 a12 12 0 1 1 -12 12 a24 24 0 1 0 24 -24 a36 36 0 1 1 -36 36 a48 48 0 1 0 48 -48',kind:'curve'},
+  '小房子':{name:'小房子',d:'M62 190 L62 112 L125 60 L188 112 L188 190 Z',kind:'curve'}
+};
+function penAddShape(key){
+  CFG.content.pen=CFG.content.pen||[];
+  const t=key&&TPL[key]?JSON.parse(JSON.stringify(TPL[key])):{name:'新形状',d:'M62 125 L188 125',kind:'line'};
+  CFG.content.pen.push(t);
+  if(!CFG.levels.pen||!CFG.levels.pen.length)CFG.levels.pen=[0];
+  renderConfig();toast(key?('已添加「'+key+'」'):'已添加空白形状');
+}
+function penDelShape(i){
+  const arr=CFG.content.pen||[];
+  if(arr.length<=1){toast('至少保留 1 个形状');return}
+  arr.splice(i,1);
+  /* 关卡里引用的序号要跟着修正，避免指向不存在的形状 */
+  (CFG.levels.pen||[]).forEach((v,k)=>{
+    let n=v|0; if(n>i)n--; if(n>=arr.length)n=arr.length-1; if(n<0)n=0;
+    CFG.levels.pen[k]=n;
+  });
+  renderConfig();toast('已删除');
+}
+
+/* --- 数字探险关卡编辑 --- */
+function numberEditor(gid){
+  const lv=CFG.levels[gid]||[];
+  let html=`<div class="panel"><h2>关卡 · 每关轮次</h2><div class="sub">每关由若干小轮组成，每轮设置小鸭子数量（2–6）；用逗号分隔，如 2,3,3</div>`;
+  lv.forEach((rounds,i)=>{
+    const s=Array.isArray(rounds)?rounds.join(','):(typeof rounds==='number'?String(rounds):'');
+    html+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b>
+      <button class="btn ghost sm" onclick="copyLevelRaw('${gid}',${i})">⧉ 复制并新增</button>
+      <button class="btn danger sm" onclick="delLevel('${gid}',${i})">删</button></div>
+      <input data-numlv="${gid}" data-i="${i}" value="${esc(s)}" placeholder="2,3,3"></div>`;
+  });
+  html+=`</div><button class="btn blue sm" onclick="addLevelNum('${gid}')">＋ 新增关卡</button></div>`;
+  setTimeout(()=>{document.querySelectorAll('#cfgPanel [data-numlv]').forEach(inp=>inp.oninput=()=>{CFG.levels[inp.dataset.numlv][+inp.dataset.i]=inp.value.split(/[\s,，]+/).filter(Boolean).map(x=>Math.max(1,Math.min(6,parseInt(x)||1)));});},0);
+  return html;
+}
+function addLevelNum(gid){const arr=CFG.levels[gid];const last=arr[arr.length-1];arr.push(Array.isArray(last)?last.slice():[2,3]);renderConfig();}
+
+/* --- 关卡元信息（名称/引导语，所有游戏通用） --- */
+function levelMetaPanel(gid){
+  const n=(CFG.levels[gid]||[]).length;
+  CFG.levelMeta=CFG.levelMeta||{};CFG.levelMeta[gid]=CFG.levelMeta[gid]||[];
+  let rows='';
+  for(let i=0;i<n;i++){const m=CFG.levelMeta[gid][i]||{};
+    rows+=`<div class="lvcard"><div class="lvhead"><b>第 ${i+1} 关</b></div>
+      <div class="grid2">
+        <div><label class="f">关卡名称</label><input data-lm-name="${gid}" data-i="${i}" value="${esc(m.name||'')}" placeholder="如 颜色初体验"></div>
+        <div><label class="f">引导语</label><input data-lm-say="${gid}" data-i="${i}" value="${esc(m.say||'')}" placeholder="如 把一样的颜色连起来"></div>
+      </div></div>`;
+  }
+  return `<div class="panel"><h2>③ 关卡信息（选填）</h2><div class="sub">给每关起名、写一句引导语，会显示在游戏顶部</div>${rows||'<div class="mini">该游戏暂无关卡</div>'}</div>`;
+}
+function bindLevelMeta(){
+  document.querySelectorAll('#cfgPanel [data-lm-name]').forEach(inp=>inp.oninput=inp.onchange=()=>{const g=inp.dataset.lmName,i=+inp.dataset.i;CFG.levelMeta=CFG.levelMeta||{};CFG.levelMeta[g]=CFG.levelMeta[g]||[];CFG.levelMeta[g][i]=CFG.levelMeta[g][i]||{};CFG.levelMeta[g][i].name=inp.value;});
+  document.querySelectorAll('#cfgPanel [data-lm-say]').forEach(inp=>inp.oninput=inp.onchange=()=>{const g=inp.dataset.lmSay,i=+inp.dataset.i;CFG.levelMeta=CFG.levelMeta||{};CFG.levelMeta[g]=CFG.levelMeta[g]||[];CFG.levelMeta[g][i]=CFG.levelMeta[g][i]||{};CFG.levelMeta[g][i].say=inp.value;});
+}
+
+/* --- 学习存档：清空 --- */
+function _loadSaves(){try{return JSON.parse(localStorage.getItem('xydy_save_v2')||'null')}catch(e){return null}}
+function renderSaveInfo(){const el=document.getElementById('saveInfo');if(!el)return;const d=_loadSaves();if(!d||!d.profiles){el.innerHTML='暂无学习存档';return}const n=Object.keys(d.profiles).length;const act=d.profiles[d.active];let games=0,stars=0;if(act){for(const g in act.games){games++;const lv=act.games[g].levels||{};for(const k in lv)stars+=(lv[k].stars||0)}}el.innerHTML='共 <b>'+n+'</b> 个宝贝档案 · 当前「'+(act?act.name:'-')+'」· 已玩 '+games+' 款 / 累计 '+stars+'★'}
+function clearActiveSaves(){if(!confirm('清空当前宝贝的学习进度？（保留其他档案与游戏配置）'))return;const d=_loadSaves();if(d&&d.profiles&&d.active&&d.profiles[d.active]){d.profiles[d.active].games={};localStorage.setItem('xydy_save_v2',JSON.stringify(d));toast('已清空当前宝贝进度');renderSaveInfo()}}
+function clearSaves(){if(confirm('清空本机所有学习进度存档？（不影响游戏配置）')){localStorage.removeItem('xydy_save_v2');localStorage.removeItem('xydy_save_v1');toast('已清空全部存档');renderSaveInfo()}}
+
+/* ===== 本机字体（Local Font Access，无需下载字体） ===== */
+let LOCAL_FONTS=[];
+async function fetchLocalFonts(){
+  const tip=document.getElementById('fontTip');
+  if(!('queryLocalFonts' in window)){ if(tip)tip.textContent='当前浏览器不支持本机字体访问（需 Chrome/Edge，https 或 localhost）。可继续用默认字体。'; toast('浏览器不支持本机字体'); return; }
+  try{
+    const fonts=await window.queryLocalFonts();
+    const fams=Array.from(new Set(fonts.map(f=>f.family))).sort();
+    LOCAL_FONTS=fams;
+    const sel=document.getElementById('fontSel');
+    sel.innerHTML='<option value="">默认（系统字体）</option>'+fams.map(f=>'<option value="'+esc(f)+'"'+(((CFG.font&&CFG.font.family)===f)?' selected':'')+'>'+esc(f)+'</option>').join('');
+    if(tip)tip.textContent='已读取 '+fams.length+' 个字体族；选择即生效（楷体请选 KaiTi / 楷体 / STKaiti 等）';
+    toast('已获取 '+fams.length+' 个本机字体');
+  }catch(e){ if(tip)tip.textContent='获取失败或被拒绝：'+((e&&e.message)||e); }
+}
+function applyFont(){
+  const sel=document.getElementById('fontSel'); const f=sel?sel.value:'';
+  CFG.font=f?{family:f,source:'local'}:null;
+  save(); refreshPreview(true);
+  const tip=document.getElementById('fontTip'); if(tip)tip.textContent=f?('已选：'+f+'（已保存并刷新预览）'):'已恢复默认字体';
+}
+
+/* ===== 成长档案 · 进度总览（雷达 / 折线 / 周报 + 按游戏明细，只读不写存档） ===== */
+(function(){const st=document.createElement('style');
+st.textContent='.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0}.ach-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.ach-h{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px}.ach-week{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ach-week span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:12px;color:var(--muted)}.ach-week b{color:var(--coral)}';
+document.head.appendChild(st);})();
+function _archDaily(p){
+  /* 只读合成每日数据：优先用移动端已写入的 daily，否则按各游戏 updatedAt 在内存近似补齐（不落盘） */
+  const daily=Object.assign({},p.daily||{});
+  if(!Object.keys(daily).length){
+    for(const gid in (p.games||{})){
+      const g=p.games[gid];if(!g||!g.updatedAt)continue;
+      const day=new Date(g.updatedAt).toISOString().slice(0,10);
+      const dd=daily[day]||{plays:0,stars:0,ms:0};
+      for(const k in (g.levels||{})){dd.stars+=(g.levels[k].stars||0);dd.ms+=(g.levels[k].timeMs||0);dd.plays+=1;}
+      daily[day]=dd;
+    }
+  }
+  return daily;
+}
+function _archDays(n){const a=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setUTCDate(d.getUTCDate()-i);a.push({key:d.toISOString().slice(0,10),label:(d.getUTCMonth()+1)+'/'+d.getUTCDate()});}return a;}
+function _archRadar(vals,names){
+  const cx=110,cy=98,r=66,n=vals.length;let g='',i;
+  const pt=(k,rad)=>{const a=-Math.PI/2+k*2*Math.PI/n;return [cx+rad*Math.cos(a),cy+rad*Math.sin(a)];};
+  for(let ring=1;ring<=4;ring++){const rr=r*ring/4,ps=[];for(i=0;i<n;i++){const q=pt(i,rr);ps.push(q[0].toFixed(1)+','+q[1].toFixed(1));}g+=`<polygon points="${ps.join(' ')}" fill="none" stroke="#EFE3DB" stroke-width="1"/>`;}
+  for(i=0;i<n;i++){const q=pt(i,r);g+=`<line x1="${cx}" y1="${cy}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#EFE3DB"/>`;}
+  const has=vals.some(v=>v>0);let pp='',dots='',lab='';
+  for(i=0;i<n;i++){const q=pt(i,r*Math.max(0,Math.min(100,vals[i]))/100);pp+=q[0].toFixed(1)+','+q[1].toFixed(1)+' ';if(has)dots+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.6" fill="#FF8A65"/>`;}
+  for(i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,lx=cx+(r+16)*Math.cos(a),ly=cy+(r+16)*Math.sin(a);
+    lab+=`<text x="${lx.toFixed(0)}" y="${ly.toFixed(0)}" font-size="10" font-weight="700" fill="#6B5B54" text-anchor="middle">${names[i]||''}</text>`;
+    lab+=`<text x="${lx.toFixed(0)}" y="${(ly+11).toFixed(0)}" font-size="9" fill="#C25E3A" text-anchor="middle">${vals[i]}%</text>`;}
+  const poly=has?`<polygon points="${pp.trim()}" fill="rgba(255,138,101,.32)" stroke="#FF8A65" stroke-width="2"/>`:'';
+  const empty=has?'':`<text x="${cx}" y="${cy}" font-size="11" fill="#B7A79F" text-anchor="middle">待点亮</text>`;
+  return `<svg viewBox="0 0 220 200" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block">${g}${poly}${dots}${lab}${empty}</svg>`;
+}
+function _archTrend(series){
+  const W=320,H=142,L=26,R=10,T=14,B=24,n=series.length;
+  let maxv=1;series.forEach(s=>{if(s.val>maxv)maxv=s.val;});
+  const topV=Math.max(4,Math.ceil(maxv/4)*4);
+  const iw=W-L-R,ih=H-T-B,step=n>1?iw/(n-1):0;
+  const px=i=>L+(n>1?i*step:iw/2),py=v=>T+ih-(v/topV)*ih;
+  let g='';
+  for(let k=0;k<=4;k++){const yv=topV*k/4,y=py(yv);
+    g+=`<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="#F0E7E0"/>`;
+    g+=`<text x="${L-4}" y="${(y+3).toFixed(1)}" font-size="8" fill="#B7A79F" text-anchor="end">${Math.round(yv)}</text>`;}
+  const has=series.some(s=>s.val>0);
+  const pts=series.map((s,i)=>[px(i),py(s.val)]);
+  const lineD=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const areaD=`M${L} ${T+ih} L`+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+` L${W-R} ${T+ih} Z`;
+  const area=has?`<path d="${areaD}" fill="url(#agrad)"/>`:'';
+  const line=has?`<path d="${lineD}" fill="none" stroke="#FF8A65" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`:'';
+  const dots=has?pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#fff" stroke="#FF8A65" stroke-width="2"/>`).join(''):'';
+  const vals=series.map((s,i)=>s.val>0?`<text x="${px(i).toFixed(1)}" y="${(py(s.val)-7).toFixed(1)}" font-size="8.5" fill="#E5533D" text-anchor="middle">${s.val}</text>`:'').join('');
+  const labels=series.map((s,i)=>`<text x="${px(i).toFixed(1)}" y="${H-8}" font-size="8.5" fill="#9C8B84" text-anchor="middle">${s.label}</text>`).join('');
+  const empty=has?'':`<text x="${W/2}" y="${T+ih/2}" font-size="11" fill="#B7A79F" text-anchor="middle">近 7 天还没有练习记录</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block"><defs><linearGradient id="agrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A65" stop-opacity="0.35"/><stop offset="1" stop-color="#FF8A65" stop-opacity="0"/></linearGradient></defs>${g}${area}${line}${dots}${vals}${labels}${empty}</svg>`;
+}
+function _gameName(id){const g=(CFG.games||[]).find(x=>x.id===id);return g?g.emoji+' '+g.name:id;}
+function _levelCount(gid){const lv=(CFG.levels&&CFG.levels[gid])||[];return lv.length;}
+function renderArchive(){
+  const sel=document.getElementById('archProfile');const box=document.getElementById('archiveList');if(!box)return;
+  const d=_loadSaves();
+  if(!d||!d.profiles){if(sel)sel.innerHTML='';box.innerHTML='<div class="mini">暂无学习记录</div>';return;}
+  if(sel&&!sel.options.length){sel.innerHTML=Object.keys(d.profiles).map(id=>'<option value="'+id+'"'+(id===d.active?' selected':'')+'>'+esc(d.profiles[id].name)+'</option>').join('');}
+  const pid=(sel&&sel.value)?sel.value:d.active;const p=d.profiles[pid];
+  if(!p){box.innerHTML='<div class="mini">无该宝贝档案</div>';return;}
+  const gids=Object.keys(p.games||{});
+  if(!gids.length){box.innerHTML='<div class="mini">该宝贝还没有学习记录</div>';return;}
+  /* 运营视角：按配置类别（认知/语言/动作/情绪/观察）统计完成度 */
+  const cats=CATS.map(cat=>{let t=0,c=0;(CFG.games||[]).forEach(g=>{if(g.cat!==cat||g.on===false)return;t+=_levelCount(g.id)||0;const gd=p.games[g.id];if(gd)c+=Object.keys(gd.levels||{}).length;});return {cat,pct:t?Math.round(c/t*100):0};});
+  const daily=_archDaily(p);
+  const days=_archDays(7);
+  const series=days.map(x=>({label:x.label,val:(daily[x.key]||{}).stars||0}));
+  let weekStars=0,weekPlays=0;days.forEach(x=>{const dd=daily[x.key]||{};weekStars+=dd.stars||0;weekPlays+=dd.plays||0;});
+  let streak=0;for(let i=days.length-1;i>=0;i--){const dd=daily[days[i].key]||{};if((dd.plays||0)>0)streak++;else break;}
+  let prevStars=0;_archDays(14).slice(0,7).forEach(x=>{const dd=daily[x.key]||{};prevStars+=dd.stars||0;});
+  const diff=weekStars-prevStars;
+  let html='<div class="arch-grid"><div class="ach-card"><div class="ach-h">成长雷达 · 类别完成度</div>'+_archRadar(cats.map(c=>c.pct),cats.map(c=>c.cat))+'</div>'+
+    '<div class="ach-card"><div class="ach-h">近 7 天练习（星星）</div>'+_archTrend(series)+'</div></div>';
+  html+='<div class="ach-week"><span>本周 <b>'+weekStars+'</b> ⭐</span><span>练习 <b>'+weekPlays+'</b> 次</span><span>连续 <b>'+streak+'</b> 天</span><span>较上周 <b>'+(diff>=0?'+':'')+diff+'</b></span></div>';
+  html+='<div class="ctable"><div class="ctrow head" style="grid-template-columns:1fr 90px 90px"><span>游戏</span><span>已通关</span><span>星级</span></div>';
+  let totalStars=0;
+  for(const gid of gids){const g=p.games[gid];const lv=g.levels||{};const cleared=Object.keys(lv).length;let stars=0;for(const k in lv)stars+=(lv[k].stars||0);totalStars+=stars;const total=_levelCount(gid)||cleared;html+='<div class="ctrow" style="grid-template-columns:1fr 90px 90px"><span>'+esc(_gameName(gid))+'</span><span>'+cleared+' / '+total+'</span><span>'+stars+' ★</span></div>';}
+  html+='</div>';
+  box.innerHTML=html+'<div class="mini" style="margin-top:8px">当前宝贝累计 '+totalStars+' ★ · 图表为只读汇总，不修改学习存档</div>';
+}
+
+/* ===== 主题（视觉风格） ===== */
+const APP_THEMES=[{id:'cream',name:'奶油甜心',c:'#FF8A65'},{id:'forest',name:'森林氧吧',c:'#4FA36B'},{id:'ocean',name:'海洋世界',c:'#2E9FD6'},{id:'candy',name:'糖果乐园',c:'#FF6FA5'},{id:'grape',name:'梦幻葡萄',c:'#8C6BE0'},{id:'sunset',name:'落日暖阳',c:'#F2833B'},{id:'mint',name:'薄荷气泡',c:'#2FB6A3'},{id:'lemon',name:'柠檬气泡',c:'#8FBF3F'}];
+function renderThemeCards(){const box=document.getElementById('themeCards');if(!box)return;const cur=(CFG.appearance&&CFG.appearance.theme)||'cream';box.innerHTML=APP_THEMES.map(function(t){return '<div class="tcard '+(t.id===cur?'on':'')+'" data-t="'+t.id+'"><span class="tdot" style="background:'+t.c+'"></span>'+t.name+'</div>';}).join('');var cs=box.querySelectorAll('.tcard');for(var i=0;i<cs.length;i++){(function(el){el.onclick=function(){setTheme(el.getAttribute('data-t'));};})(cs[i]);}}
+function setTheme(t){CFG.appearance=CFG.appearance||{};CFG.appearance.theme=t;save();renderThemeCards();refreshPreview(true);toast('已切换主题：'+((APP_THEMES.find(function(x){return x.id===t;})||{}).name||t));}
+
+/* ===== 限时设置 ===== */
+function renderLimit(){var l=CFG.limit||{};var on=document.getElementById('limOn');if(on)on.value=(l.on===false?'0':'1');var s=document.getElementById('limSec');if(s)s.value=(l.perLevelSec!=null?l.perLevelSec:60);var w=document.getElementById('limWarn');if(w)w.value=(l.warnSec!=null?l.warnSec:15);var d=document.getElementById('limDaily');if(d)d.value=(l.dailyMin!=null?l.dailyMin:0);}
+function applyLimit(){var on=document.getElementById('limOn').value;var sec=parseInt(document.getElementById('limSec').value,10)||60;var warn=parseInt(document.getElementById('limWarn').value,10)||15;var daily=Math.max(0,parseInt(document.getElementById('limDaily').value,10)||0);CFG.limit={on:on==='1',perLevelSec:sec,warnSec:warn,dailyMin:daily};save();refreshPreview(true);toast('已应用限时设置');}
+
+/* ===== 图片定制 ===== */
+function IMG_SLOTS(){return [{k:'bg',n:'全局背景'},{k:'hero',n:'首页主视觉'}].concat((CFG.games||[]).map(function(g){return {k:'game:'+g.id,n:'游戏配图 · '+g.name};}));}
+function renderImgPanel(){var sel=document.getElementById('imgSlot');if(!sel)return;sel.innerHTML=IMG_SLOTS().map(function(s){return '<option value="'+s.k+'">'+s.n+'</option>';}).join('');var fi=document.getElementById('imgFile');if(fi)fi.onchange=handleImgFile;updateImgThumb();}
+function updateImgThumb(){var sel=document.getElementById('imgSlot');var k=sel&&sel.value;var im=(CFG.images||{})[k];var th=document.getElementById('imgThumb');if(th){th.innerHTML=im?'<img src="'+im+'" style="max-width:170px;max-height:110px;border:1px solid var(--line);border-radius:8px">':'<span class="mini">该范围暂无自定义图片</span>';}var tip=document.getElementById('imgTip');if(tip)tip.textContent=im?'已设置自定义图片（已生效于用户端）':'未设置，使用默认样式';}
+function handleImgFile(e){var f=e.target.files&&e.target.files[0];if(!f)return;var sel=document.getElementById('imgSlot');var k=sel&&sel.value;if(!k)return;var r=new FileReader();r.onload=function(){openCrop(r.result,k);};r.readAsDataURL(f);try{e.target.value='';}catch(err){}}
+/* ===== 裁剪框（精细选区：比例锁 / 旋转 / 网格） ===== */
+var Crop={durl:null,slot:null,natW:0,natH:0,dispW:0,dispH:0,box:{x:0,y:0,w:0,h:0},lock:true,aspect:1};
+function _slotAspect(slot){if(slot==='bg')return 375/760;if(slot==='hero')return 375/180;return 1;}
+function _aspectFor(){return (Crop.lock&&Crop.aspect)?Crop.aspect:null;}
+function openCrop(durl,slot){Crop.durl=durl;Crop.slot=slot;Crop.lock=true;Crop.aspect=_slotAspect(slot);var m=document.getElementById('cropMask');var img=document.getElementById('cropImg');var sn=document.getElementById('cropSlotName');if(sn){var o=IMG_SLOTS().filter(function(s){return s.k===slot;})[0];sn.textContent=o?('· '+o.n):'';}var lk=document.getElementById('cropAspectLock');if(lk)lk.checked=true;var rs=document.getElementById('cropRatio');if(rs)rs.value='slot';var gg=document.getElementById('cropGridOn');if(gg)gg.checked=true;var grid=document.getElementById('cropGrid');if(grid)grid.style.display='';if(img){img.onload=function(){_initCropBox();};img.src=durl;}if(m)m.style.display='flex';}
+function _initCropBox(){var img=document.getElementById('cropImg');if(!img)return;Crop.natW=img.naturalWidth||img.width||300;Crop.natH=img.naturalHeight||img.height||300;Crop.dispW=img.clientWidth||Crop.natW;Crop.dispH=img.clientHeight||Crop.natH;var asp=_aspectFor()||1;var w=Crop.dispW*0.8,h=w/asp;if(h>Crop.dispH*0.9){h=Crop.dispH*0.9;w=h*asp;}var x=(Crop.dispW-w)/2,y=(Crop.dispH-h)/2;Crop.box={x:Math.max(0,x),y:Math.max(0,y),w:Math.max(20,w),h:Math.max(20,h)};_paintBox();_bindCrop();}
+function _paintBox(){var b=document.getElementById('cropBox');if(!b)return;b.style.left=Crop.box.x+'px';b.style.top=Crop.box.y+'px';b.style.width=Crop.box.w+'px';b.style.height=Crop.box.h+'px';}
+function _refitBox(){if(!Crop.dispW)return;var cx=Crop.box.x+Crop.box.w/2,cy=Crop.box.y+Crop.box.h/2;var w=Crop.box.w,h=Crop.box.h;var asp=_aspectFor();if(asp)h=w/asp;w=Math.min(w,Crop.dispW);h=Math.min(h,Crop.dispH);if(asp&&h>Crop.dispH){h=Crop.dispH;w=h*asp;}Crop.box.w=w;Crop.box.h=h;Crop.box.x=Math.max(0,Math.min(Crop.dispW-w,cx-w/2));Crop.box.y=Math.max(0,Math.min(Crop.dispH-h,cy-h/2));_paintBox();}
+var _cropBound=false;
+function _bindCrop(){if(_cropBound)return;_cropBound=true;var box=document.getElementById('cropBox');var se=document.getElementById('cropSE');var drag=null;function down(e,type){try{e.preventDefault();}catch(err){}drag={type:type,sx:e.clientX,sy:e.clientY,box:{x:Crop.box.x,y:Crop.box.y,w:Crop.box.w,h:Crop.box.h}};}if(box)box.addEventListener('pointerdown',function(e){if(e.target===se)return;down(e,'move');});if(se)se.addEventListener('pointerdown',function(e){e.stopPropagation();down(e,'resize');});window.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(drag.type==='move'){Crop.box.x=Math.max(0,Math.min(Crop.dispW-Crop.box.w,drag.box.x+dx));Crop.box.y=Math.max(0,Math.min(Crop.dispH-Crop.box.h,drag.box.y+dy));}else{var asp=_aspectFor();var w=Math.max(40,drag.box.w+dx);w=Math.min(w,Crop.dispW-Crop.box.x);var h;if(asp){h=w/asp;if(h>Crop.dispH-Crop.box.y){h=Crop.dispH-Crop.box.y;w=h*asp;}}else{h=Math.max(40,Math.min(drag.box.h+dy,Crop.dispH-Crop.box.y));}Crop.box.w=w;Crop.box.h=h;}_paintBox();});window.addEventListener('pointerup',function(){drag=null;});}
+function onAspectLock(){var lk=document.getElementById('cropAspectLock');Crop.lock=!!(lk&&lk.checked);if(Crop.lock){var rs=document.getElementById('cropRatio');Crop.aspect=(rs&&rs.value&&rs.value!=='free'&&rs.value!=='slot')?parseFloat(rs.value):_slotAspect(Crop.slot);_refitBox();}}
+function onRatioChange(){var rs=document.getElementById('cropRatio');var v=rs?rs.value:'slot';if(v==='free'){Crop.lock=false;var lk=document.getElementById('cropAspectLock');if(lk)lk.checked=false;}else{Crop.lock=true;var lk2=document.getElementById('cropAspectLock');if(lk2)lk2.checked=true;Crop.aspect=(v==='slot')?_slotAspect(Crop.slot):(parseFloat(v)||_slotAspect(Crop.slot));}_refitBox();}
+function toggleGrid(){var g=document.getElementById('cropGridOn');var grid=document.getElementById('cropGrid');if(grid)grid.style.display=(g&&g.checked)?'':'none';}
+function rotateCrop(deg){var img=document.getElementById('cropImg');if(!img||!img.naturalWidth){toast('图片未就绪');return;}var nw=img.naturalWidth||img.width,nh=img.naturalHeight||img.height;var cv=document.createElement('canvas');var ctx=cv.getContext&&cv.getContext('2d');if(!ctx){toast('当前环境不支持旋转');return;}if(Math.abs(deg)%180===90){cv.width=nh;cv.height=nw;}else{cv.width=nw;cv.height=nh;}ctx.translate(cv.width/2,cv.height/2);ctx.rotate(deg*Math.PI/180);ctx.drawImage(img,-nw/2,-nh/2);Crop.durl=cv.toDataURL('image/jpeg',0.9);var im2=document.getElementById('cropImg');im2.onload=function(){_initCropBox();};im2.src=Crop.durl;}
+function cancelCrop(){var m=document.getElementById('cropMask');if(m)m.style.display='none';}
+function confirmCrop(){var img=document.getElementById('cropImg');try{var sx=Crop.box.x*Crop.natW/Crop.dispW,sy=Crop.box.y*Crop.natH/Crop.dispH,sw=Crop.box.w*Crop.natW/Crop.dispW,sh=Crop.box.h*Crop.natH/Crop.dispH;var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sw));cv.height=Math.max(1,Math.round(sh));var ctx=cv.getContext&&cv.getContext('2d');if(!ctx)throw new Error('no canvas');ctx.drawImage(img,sx,sy,sw,sh,0,0,cv.width,cv.height);var out=cv.toDataURL('image/jpeg',0.85);_storeImg(Crop.slot,out);cancelCrop();}catch(e){_storeImg(Crop.slot,Crop.durl);cancelCrop();}}
+function _storeImg(slot,dataUrl){if(!slot)return;CFG.images=CFG.images||{};CFG.images[slot]=dataUrl;save();refreshPreview(true);updateImgThumb();toast('已裁剪并应用');}
+
+/* ===== 预览 ===== */
+let pvGame='color';
+function initPreview(gid){pvGame=gid;const sel=document.getElementById('pvLv');const n=lvList(gid).length||1;sel.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i+1}">第 ${i+1} 关</option>`).join('');refreshPreview()}
+function refreshPreview(force){
+  const f=document.getElementById('pvFrame');if(!f)return;
+  const lv=document.getElementById('pvLv').value||1;
+  const url=GAME_URL+'?game='+encodeURIComponent(pvGame)+'&lv='+lv+'&t='+(force?Date.now():'0');
+  f.src=url;
+}
+function doSave(){save();refreshPreview(true);toast('已保存，预览已刷新 ✓')}
+function doReset(){if(confirm('恢复为默认配置？当前修改会丢失。')){localStorage.removeItem(CFG_KEY);location.reload()}}
+function openGame(){window.open(GAME_URL,'_blank')}
+
+/* ===== 导入导出 ===== */
+function copyExport(){const a=document.getElementById('exportArea');a.select();document.execCommand('copy');toast('已复制')}
+function downloadExport(){const blob=new Blob([document.getElementById('exportArea').value],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='xydy-cfg.json';a.click();URL.revokeObjectURL(u)}
+function doImport(){try{const o=JSON.parse(document.getElementById('importArea').value);if(!o.games)throw 0;CFG=o;save();toast('导入成功');location.reload()}catch(e){toast('JSON 格式不对')}}
+
+/* ===== 启动 ===== */
+if(load()){renderGames();initConfig();renderThemeCards();renderLimit();renderImgPanel();try{var _fs=document.getElementById('fontSel');if(_fs&&CFG.font&&CFG.font.family){_fs.innerHTML='<option value="">默认</option><option selected value="'+esc(CFG.font.family)+'">'+esc(CFG.font.family)+'</option>';}}catch(e){}}
+</script>
+</body>
+</html>

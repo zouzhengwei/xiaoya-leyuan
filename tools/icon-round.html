@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+.frame{width:100%;height:100%;border-radius:22.5%;overflow:hidden;background:linear-gradient(150deg,#FFF6EC 0%,#FFE6D3 58%,#FFD8C2 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.dot{position:absolute;border-radius:50%}
+.d1{width:6%;height:6%;background:#FFD54F;left:13%;top:20%}
+.d2{width:3.6%;height:3.6%;background:#64B5F6;right:14%;bottom:24%}
+.d3{width:2.6%;height:2.6%;background:#81C784;left:20%;bottom:18%}
+.badge{width:74%;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#FF9A76,#FF7043);box-shadow:0 28px 60px rgba(200,90,50,.28), inset 0 -10px 0 rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.badge::after{content:"";position:absolute;width:70%;height:70%;border-radius:50%;background:rgba(255,255,255,.12);right:-24%;top:-30%}
+.badge svg{width:54%;height:54%;position:relative;z-index:2;filter:drop-shadow(0 6px 10px rgba(120,50,20,.22))}
+</style></head><body>
+<div class="frame">
+<div class="dot d1"></div><div class="dot d2"></div><div class="dot d3"></div>
+<div class="badge">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><g stroke="#5B4A42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 32 V17" stroke="#4E9A57" stroke-width="2.4"/>
+<path d="M18 19 C12 19 8 16 7 10 C14 10 18 13 18 19z" fill="#77C66E"/>
+<path d="M18 23 C24 23 28 20 29 14 C22 14 18 17 18 23z" fill="#8FD68A"/>
+<path d="M10 30 q8 3 16 0" fill="none" stroke="#B48B66" stroke-width="1.5"/>
+</g></svg>
+</div>
+</div>
+</body></html>

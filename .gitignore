@@ -1,0 +1,6 @@
+dist/
+verify-shots/
+verify-last.txt
+node_modules/
+.DS_Store
+*.log
