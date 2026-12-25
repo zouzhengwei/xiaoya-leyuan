@@ -49,6 +49,7 @@ const all = walk(DIST);
 const precache = all.filter(rel => rel === 'index.html' || !isNotPrecached(rel)).map(rel => './' + rel);
 const h = crypto.createHash('sha1');
 h.update(html);
+h.update(fs.readFileSync('sw.template.js', 'utf8')); // SW 逻辑变化也要触发版本更新
 for (const rel of precache) {
   if (rel === './index.html') continue;
   h.update(rel);
