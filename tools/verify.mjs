@@ -171,7 +171,7 @@ async function main() {
   console.log('\n[A2] 模拟发版：推一次静态文件 → 重开自动更新');
   const idx0 = fs.readFileSync('dist/index.html', 'utf8');
   const sw0 = fs.readFileSync('dist/sw.js', 'utf8');
-  fs.writeFileSync('dist/index.html', idx0.replace('<title>小芽乐园 · 2-3岁启蒙游戏</title>', '<title>小芽乐园 · 2-3岁启蒙游戏 · UPDATED</title>'));
+  fs.writeFileSync('dist/index.html', idx0.replace('<title>除夕学堂 · 2-3岁启蒙游戏</title>', '<title>除夕学堂 · 2-3岁启蒙游戏 · UPDATED</title>'));
   fs.writeFileSync('dist/sw.js', sw0.replace(/const VERSION = '([^']+)'/, "const VERSION = '$1-t1'"));
   let updated = false;
   try {

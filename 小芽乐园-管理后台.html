@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>小芽乐园 · 管理后台</title>
+<title>除夕学堂 · 管理后台</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -110,7 +110,7 @@ label.f{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:8
 <body>
 <div class="wrap">
   <aside>
-    <div class="brand">🌱 小芽乐园<small>管理后台 · 配置即预览</small></div>
+    <div class="brand">🏮 除夕学堂<small>管理后台 · 配置即预览</small></div>
     <nav id="nav">
       <button data-tab="games" class="on"><span class="em">🎮</span>游戏与上架</button>
       <button data-tab="config"><span class="em">🧩</span>内容与关卡</button>
@@ -243,7 +243,354 @@ label.f{display:block;font-size:11px;color:var(--muted);font-weight:700;margin:8
 
 <script src="libs/hanzi-data.js"></script>
 <script>
-const DEFAULT_SEED={"__v":4,"games":[{"id":"color","emoji":"🎨","name":"颜色配对","cat":"认知","bg":"coral","goals":"颜色 · 分类 · 手眼","time":"3分钟","on":true},{"id":"shape","emoji":"🔺","name":"形状找家","cat":"认知","bg":"blue","goals":"形状 · 配对 · 手眼","time":"3分钟","on":true},{"id":"animal","emoji":"🐘","name":"动物的叫声","cat":"语言","bg":"green","goals":"词汇 · 拟声 · 听觉","time":"3分钟","on":true},{"id":"emotion","emoji":"😊","name":"表情猜猜","cat":"情绪","bg":"purple","goals":"情绪 · 共情 · 表达","time":"3分钟","on":true},{"id":"song","emoji":"🎵","name":"儿歌律动","cat":"动作","bg":"yellow","goals":"节奏 · 大运动 · 协调","time":"4分钟","on":true},{"id":"number","emoji":"🔢","name":"数字探险","cat":"认知","bg":"coral","goals":"数概念 · 点数 · 数量","time":"4分钟","on":true},{"id":"sticker","emoji":"⭐","name":"贴贴乐","cat":"动作","bg":"cyan","goals":"精细动作 · 专注 · 控制","time":"4分钟","on":true},{"id":"beads","emoji":"📿","name":"串珠子","cat":"动作","bg":"cyan","goals":"精细动作 · 捏取 · 手眼","time":"4分钟","on":true},{"id":"trace","emoji":"✏️","name":"描一描","cat":"动作","bg":"green","goals":"握笔 · 控制 · 手眼","time":"3分钟","on":true},{"id":"pen","emoji":"🖊️","name":"控笔练习","cat":"动作","bg":"green","goals":"控笔 · 一笔成型 · 打分","time":"3分钟","on":true},{"id":"seek","emoji":"🔍","name":"找一找","cat":"观察","bg":"purple","goals":"搜寻 · 注意力 · 观察","time":"3分钟","on":true},{"id":"hanzi","emoji":"✍️","name":"汉字描红","cat":"语言","bg":"green","goals":"笔顺 · 识字 · 运笔","time":"4分钟","on":true}],"content":{"color":[{"id":"red","c":"#FF6B6B","n":"红色","e":"🍎","obj":"苹果","say":"红色，像苹果一样红"},{"id":"yellow","c":"#FFD93D","n":"黄色","e":"🍌","obj":"香蕉","say":"黄色，像香蕉一样黄"},{"id":"blue","c":"#4D96FF","n":"蓝色","e":"💧","obj":"水珠","say":"蓝色，像天空和水一样蓝"},{"id":"green","c":"#6BCB77","n":"绿色","e":"🍃","obj":"叶子","say":"绿色，像小叶子一样绿"},{"id":"orange","c":"#FF9F43","n":"橙色","e":"🍊","obj":"橘子","say":"橙色，像橘子一样橙"},{"id":"purple","c":"#BA68C8","n":"紫色","e":"🍇","obj":"葡萄","say":"紫色，像葡萄一样紫"},{"id":"pink","c":"#FF80AB","n":"粉色","e":"🌸","obj":"小花","say":"粉色，像小花一样粉"},{"id":"brown","c":"#A1887F","n":"棕色","e":"🐻","obj":"小熊","say":"棕色，像小熊一样棕"},{"id":"grey","c":"#9E9E9E","n":"灰色","e":"🐘","obj":"大象","say":"灰色，像大象一样灰"},{"id":"black","c":"#455A64","n":"深色","e":"🌑","obj":"夜空","say":"深色，像夜晚一样深"}],"shape":[{"id":"circle","n":"圆形","c":"#FF8A65"},{"id":"square","n":"方形","c":"#64B5F6"},{"id":"triangle","n":"三角","c":"#81C784"},{"id":"star","n":"星形","c":"#FFD54F"},{"id":"heart","n":"心形","c":"#EF5350","html":"❤"},{"id":"oval","n":"椭圆","c":"#BA68C8"},{"id":"diamond","n":"菱形","c":"#4DD0E1"},{"id":"rect","n":"长方","c":"#FF9F43"},{"id":"cross","n":"十字","c":"#6BCB77"},{"id":"crescent","n":"月牙","c":"#FF80AB"}],"animal":[{"id":"dog","e":"🐶","n":"小狗","c":"#FF8A65","cry":"小狗汪汪","voice":"dog"},{"id":"cat","e":"🐱","n":"小猫","c":"#64B5F6","cry":"小猫喵喵","voice":"cat"},{"id":"chick","e":"🐤","n":"小鸡","c":"#FFD54F","cry":"小鸡叽叽","voice":"chick"},{"id":"cow","e":"🐮","n":"小牛","c":"#81C784","cry":"小牛哞哞","voice":"cow"},{"id":"frog","e":"🐸","n":"青蛙","c":"#4DD0E1","cry":"青蛙呱呱","voice":"frog"},{"id":"duck","e":"🦆","n":"小鸭","c":"#4FC3F7","cry":"小鸭嘎嘎","voice":"duck"},{"id":"bear","e":"🐻","n":"小熊","c":"#BCAAA4","cry":"小熊嗷嗷","voice":"bear"},{"id":"rabbit","e":"🐰","n":"小兔","c":"#F8BBD0","cry":"小兔吱吱","voice":"rabbit"}],"emotion":[{"id":"happy","e":"😊","n":"开心","c":"#FFD54F"},{"id":"sad","e":"😢","n":"难过","c":"#64B5F6"},{"id":"angry","e":"😠","n":"生气","c":"#FF8A65"},{"id":"surprise","e":"😮","n":"惊讶","c":"#BA68C8"},{"id":"scared","e":"😨","n":"害怕","c":"#4DD0E1"},{"id":"sleepy","e":"😴","n":"想睡觉","c":"#9575CD"},{"id":"shy","e":"😳","n":"害羞","c":"#F48FB1"},{"id":"love","e":"🥰","n":"爱你","c":"#F06292"}],"sticker":[{"id":"s1","e":"🌟","c":"#FFD54F"},{"id":"s2","e":"❤","c":"#EF5350"},{"id":"s3","e":"🎈","c":"#4DD0E1"},{"id":"s4","e":"🌸","c":"#BA68C8"},{"id":"s5","e":"🍬","c":"#FF80AB"},{"id":"s6","e":"🦋","c":"#64B5F6"},{"id":"s7","e":"🐟","c":"#4FC3F7"},{"id":"s8","e":"🍋","c":"#FFD54F"},{"id":"s9","e":"🍄","c":"#FF8A65"},{"id":"s10","e":"🌷","c":"#F06292"}],"beads":[{"id":"r","e":"🔴","c":"#FF6B6B"},{"id":"y","e":"🟡","c":"#FFD93D"},{"id":"b","e":"🔵","c":"#4D96FF"},{"id":"g","e":"🟢","c":"#6BCB77"},{"id":"p","e":"🟣","c":"#BA68C8"}],"seek":{"targets":["🐰","🐻","🐤","🐮","🐱","🐶","🐸","🦆"],"decor":["🌸","🌼","🌻","🍀","🦋","🐝","🍄","🌺","🌷","🍃","🍁","🐚","💧","🍋","🐞","💖"]},"song":{"acts":[{"id":"clap","e":"👏","n":"拍拍手","sound":"clap"},{"id":"stomp","e":"🦶","n":"跺跺脚","sound":"stomp"},{"id":"spin","e":"🔄","n":"转个圈","sound":"spin"},{"id":"nod","e":"🙂","n":"点点头","sound":"nod"},{"id":"jump","e":"🦘","n":"跳一跳","sound":"jump"},{"id":"wave","e":"👋","n":"挥挥手","sound":"wave"}]},"trace":[{"name":"一条横线","d":"M45 125 L205 125"},{"name":"一条竖线","d":"M125 45 L125 205"},{"name":"一条斜线","d":"M60 60 L190 190"},{"name":"一个圆","d":"M125 125 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"},{"name":"一个方框","d":"M60 60 L190 60 L190 190 L60 190 Z"},{"name":"一个三角","d":"M125 50 L200 195 L50 195 Z"},{"name":"一颗心","d":"M125 200 C40 140 55 55 105 75 C118 80 125 92 125 100 C125 92 132 80 145 75 C195 55 210 140 125 200 Z"},{"name":"一颗星","d":"M125 40 L150 110 L225 112 L165 158 L187 228 L125 185 L63 228 L85 158 L25 112 L100 110 Z"},{"name":"一个菱形","d":"M125 40 L205 125 L125 210 L45 125 Z"},{"name":"弯弯的波浪","d":"M40 130 Q75 70 110 130 T180 130"},{"name":"一座小山","d":"M40 185 L90 105 L125 150 L160 95 L210 185"},{"name":"一个十字","d":"M125 55 L125 195 M55 125 L195 125"},{"name":"一个半圆","d":"M50 160 A75 75 0 0 1 200 160"},{"name":"一道闪电","d":"M150 40 L90 130 L135 130 L110 210 L175 110 L130 110 Z"},{"name":"一个小水滴","d":"M125 45 C170 110 190 140 190 165 A65 65 0 1 1 60 165 C60 140 80 110 125 45 Z"},{"name":"一轮月牙","d":"M150 45 A80 80 0 1 0 150 205 A60 60 0 1 1 150 45 Z"}],"pen":[{"id":"p1","name":"短横线","d":"M62 125 L188 125","kind":"line"},{"id":"p2","name":"竖线","d":"M125 62 L125 188","kind":"line"},{"id":"p3","name":"斜线","d":"M72 72 L178 178","kind":"line"},{"id":"p4","name":"长横线","d":"M38 125 L212 125","kind":"line"},{"id":"p5","name":"长竖线","d":"M125 38 L125 212","kind":"line"},{"id":"p6","name":"折线","d":"M52 178 L92 88 L132 178 L172 92","kind":"curve"},{"id":"p7","name":"波浪线","d":"M38 132 Q74 82 110 132 T182 132","kind":"curve"},{"id":"p8","name":"半圆","d":"M52 162 A73 73 0 0 1 198 162","kind":"curve"},{"id":"p9","name":"圆形","d":"M125 125 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0","kind":"curve"},{"id":"p10","name":"方框","d":"M64 64 L186 64 L186 186 L64 186 Z","kind":"curve"},{"id":"p11","name":"三角","d":"M125 52 L196 192 L54 192 Z","kind":"curve"},{"id":"p12","name":"十字","d":"M125 56 L125 194 M56 125 L194 125","kind":"curve"},{"id":"p13","name":"心形","d":"M125 196 C48 142 62 62 105 79 C117 84 125 94 125 101 C125 94 133 84 145 79 C188 62 202 142 125 196 Z","kind":"curve"},{"id":"p14","name":"星形","d":"M125 44 L149 108 L216 110 L163 150 L182 216 L125 177 L68 216 L87 150 L34 110 L101 108 Z","kind":"curve"},{"id":"p15","name":"螺旋","d":"M125 125 m0 -12 a12 12 0 1 1 -12 12 a24 24 0 1 0 24 -24 a36 36 0 1 1 -36 36 a48 48 0 1 0 48 -48","kind":"curve"},{"id":"p16","name":"小房子","d":"M62 190 L62 112 L125 60 L188 112 L188 190 Z","kind":"curve"}],"hanzi":[{"id":"h1","c":"一"},{"id":"h2","c":"二"},{"id":"h3","c":"三"},{"id":"h4","c":"四"},{"id":"h5","c":"五"},{"id":"h6","c":"六"},{"id":"h7","c":"七"},{"id":"h8","c":"八"},{"id":"h9","c":"九"},{"id":"h10","c":"十"},{"id":"h11","c":"人"},{"id":"h12","c":"口"},{"id":"h13","c":"手"},{"id":"h14","c":"大"},{"id":"h15","c":"小"},{"id":"h16","c":"上"},{"id":"h17","c":"下"},{"id":"h18","c":"山"},{"id":"h19","c":"水"},{"id":"h20","c":"火"},{"id":"h21","c":"木"},{"id":"h22","c":"日"},{"id":"h23","c":"月"}]},"levels":{"color":[{"ids":["red","yellow","blue"]},{"ids":["red","yellow","blue","green"]},{"ids":["red","yellow","blue","brown"]},{"ids":["yellow","blue","green","orange","grey"]},{"ids":["red","blue","green","orange","purple"]},{"ids":["red","yellow","green","pink","black"]},{"ids":["red","yellow","blue","green","orange","purple"]},{"ids":["yellow","blue","green","purple","pink","brown"]},{"ids":["red","blue","orange","pink","grey","black"]},{"ids":["red","yellow","blue","green","orange","purple","pink"]},{"ids":["yellow","blue","green","orange","purple","brown","grey"]},{"ids":["red","green","purple","pink","brown","grey","black"]},{"ids":["red","yellow","blue","green","orange","purple","pink","brown"]},{"ids":["yellow","blue","green","orange","purple","pink","grey","black"]},{"ids":["red","yellow","green","orange","brown","grey","black","pink"]},{"ids":["red","yellow","blue","green","brown","grey","black","pink"]}],"shape":[{"ids":["circle","square","triangle"]},{"ids":["circle","square","triangle","star"]},{"ids":["circle","square","star","heart"]},{"ids":["circle","square","triangle","star","heart"]},{"ids":["square","triangle","star","heart","oval"]},{"ids":["circle","triangle","star","oval","diamond"]},{"ids":["circle","square","triangle","star","heart","oval"]},{"ids":["square","star","heart","oval","diamond","rect"]},{"ids":["circle","triangle","heart","oval","diamond","cross"]},{"ids":["circle","square","triangle","star","heart","oval","diamond"]},{"ids":["triangle","star","heart","oval","diamond","rect","cross"]},{"ids":["circle","square","heart","oval","rect","cross","crescent"]},{"ids":["circle","square","triangle","star","heart","oval","diamond","rect"]},{"ids":["triangle","star","heart","oval","diamond","rect","cross","crescent"]},{"ids":["circle","square","triangle","heart","diamond","rect","cross","crescent"]},{"ids":["circle","square","triangle","star","heart","oval","diamond","rect"]}],"animal":[{"ids":["dog","cat","chick"]},{"ids":["dog","cat","chick","cow"]},{"ids":["dog","cat","frog","duck"]},{"ids":["dog","cat","chick","cow","frog"]},{"ids":["dog","cat","frog","duck","bear"]},{"ids":["chick","cow","frog","duck","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck"]},{"ids":["cat","chick","cow","frog","duck","bear"]},{"ids":["dog","chick","cow","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear"]},{"ids":["cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]},{"ids":["dog","cat","chick","cow","frog","duck","bear","rabbit"]}],"emotion":[{"ids":["happy","sad"]},{"ids":["happy","sad","angry"]},{"ids":["happy","sad","angry","surprise"]},{"ids":["happy","sad","angry","surprise","scared"]},{"ids":["happy","sad","angry","surprise","scared","sleepy"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]},{"ids":["happy","sad","angry","surprise","scared","sleepy","shy","love"]}],"sticker":[{"ids":["s1","s2","s3"]},{"ids":["s1","s2","s3","s4"]},{"ids":["s2","s3","s4","s5"]},{"ids":["s1","s2","s3","s4","s5"]},{"ids":["s3","s4","s5","s6","s7"]},{"ids":["s1","s2","s4","s5","s6"]},{"ids":["s1","s2","s3","s4","s5","s6"]},{"ids":["s2","s3","s4","s5","s6","s7"]},{"ids":["s1","s3","s5","s6","s7","s8"]},{"ids":["s1","s2","s3","s4","s5","s6","s7"]},{"ids":["s2","s4","s5","s6","s7","s8","s9"]},{"ids":["s1","s3","s5","s7","s8","s9","s10"]},{"ids":["s1","s2","s3","s4","s5","s6","s7","s8"]},{"ids":["s2","s3","s4","s5","s6","s7","s8","s9"]},{"ids":["s1","s3","s4","s6","s7","s8","s9","s10"]},{"ids":["s1","s2","s3","s5","s6","s8","s9","s10"]}],"beads":[["r","y","b"],["r","y","b","g"],["r","g","r","b"],["y","b","y","g"],["r","y","b","g","p"],["r","r","y","b","g"],["b","g","b","p","y"],["r","y","g","b","r","p"],["y","b","r","g","b","p"],["r","p","y","g","b","r"],["g","r","b","y","p","g"],["b","y","p","r","g","b"],["r","r","b","b","y","g"],["p","y","b","g","r","p"],["y","g","r","p","b","y"],["r","b","g","y","p","b"]],"song":[3,3,4,4,4,4,5,5,5,5,6,6,6,6,6,6],"number":[[2,3],[2,3,4],[3,4],[2,4,5],[3,4,5],[4,5],[2,3,4,5],[4,5,6],[3,4,5,6],[2,5,6],[4,5,6],[3,4,5],[2,4,6],[5,6],[3,5,6],[4,5,6]],"seek":[{"t":1,"pool":6},{"t":1,"pool":8},{"t":1,"pool":8},{"t":2,"pool":8},{"t":2,"pool":10},{"t":2,"pool":10},{"t":2,"pool":12},{"t":2,"pool":12},{"t":3,"pool":10},{"t":3,"pool":12},{"t":3,"pool":12},{"t":3,"pool":14},{"t":3,"pool":14},{"t":3,"pool":16},{"t":3,"pool":16},{"t":3,"pool":16}],"trace":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"pen":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"hanzi":[{"ids":["h1"]},{"ids":["h2"]},{"ids":["h3"]},{"ids":["h4"]},{"ids":["h5"]},{"ids":["h6"]},{"ids":["h7"]},{"ids":["h8"]},{"ids":["h9"]},{"ids":["h10","h11"]},{"ids":["h12","h13"]},{"ids":["h14","h15"]},{"ids":["h16","h17"]},{"ids":["h18","h19"]},{"ids":["h20","h21"]},{"ids":["h22","h23"]}]},"levelMeta":{}};
+const DEFAULT_SEED={
+  __v:4,
+  /* 游戏元信息：可配置名称/图标/分类/目标/时长/是否上架/排序 */
+  games:[
+    {id:'discover',emoji:'🏮',name:'点一点',cat:'认知',bg:'coral',goals:'因果 · 观察 · 新奇',time:'2分钟',on:true},
+    {id:'listen',emoji:'👂',name:'听指令点一点',cat:'认知',bg:'coral',goals:'听指令 · 指认 · 专注',time:'2分钟',on:true},
+    {id:'beat',emoji:'🥁',name:'敲一敲',cat:'动作',bg:'yellow',goals:'听觉 · 节奏 · 感官',time:'2分钟',on:true},
+    {id:'color',emoji:'🎨',name:'颜色配对',cat:'认知',bg:'coral',goals:'颜色 · 分类 · 手眼',time:'3分钟',on:true},
+    {id:'shape',emoji:'🔺',name:'形状找家',cat:'认知',bg:'blue',goals:'形状 · 配对 · 手眼',time:'3分钟',on:true},
+    {id:'animal',emoji:'🐘',name:'动物的叫声',cat:'语言',bg:'green',goals:'词汇 · 拟声 · 听觉',time:'3分钟',on:true},
+    {id:'emotion',emoji:'😊',name:'表情猜猜',cat:'情绪',bg:'purple',goals:'情绪 · 共情 · 表达',time:'3分钟',on:true},
+    {id:'song',emoji:'🎵',name:'儿歌律动',cat:'动作',bg:'yellow',goals:'节奏 · 大运动 · 协调',time:'4分钟',on:true},
+    {id:'number',emoji:'🔢',name:'数字探险',cat:'认知',bg:'coral',goals:'数概念 · 点数 · 数量',time:'4分钟',on:true},
+    {id:'sticker',emoji:'⭐',name:'贴贴乐',cat:'动作',bg:'cyan',goals:'精细动作 · 专注 · 控制',time:'4分钟',on:true},
+    {id:'beads',emoji:'📿',name:'串珠子',cat:'动作',bg:'cyan',goals:'精细动作 · 捏取 · 手眼',time:'4分钟',on:true},
+    {id:'trace',emoji:'✏️',name:'描一描',cat:'动作',bg:'green',goals:'握笔 · 控制 · 手眼',time:'3分钟',on:true},
+    {id:'pen',emoji:'🖊️',name:'控笔练习',cat:'动作',bg:'green',goals:'控笔 · 一笔成型 · 打分',time:'3分钟',on:true},
+    {id:'paw',emoji:'👣',name:'脚印找动物',cat:'观察',bg:'cyan',goals:'观察 · 推理 · 细节',time:'3分钟',on:true},
+    {id:'seek',emoji:'🔍',name:'找一找',cat:'观察',bg:'purple',goals:'搜寻 · 注意力 · 观察',time:'3分钟',on:true},
+    {id:'hanzi',emoji:'✍️',name:'汉字描红',cat:'语言',bg:'green',goals:'笔顺 · 识字 · 运笔',time:'4分钟',on:true}
+  ],
+  /* 各游戏内容库 */
+  content:{
+    discover:[
+      {id:'lantern',n:'灯笼',e:'🏮',snd:'chime',c:'#E53935'},
+      {id:'firecracker',n:'鞭炮',e:'🧨',snd:'crackle',c:'#FF7043'},
+      {id:'redpacket',n:'红包',e:'🧧',snd:'coin',c:'#E53935'},
+      {id:'dumpling',n:'饺子',e:'🥟',snd:'pop',c:'#F5DEB3'},
+      {id:'fish',n:'小鱼',e:'🐟',snd:'bloop',c:'#4DD0E1'},
+      {id:'firework',n:'烟花',e:'🎆',snd:'whoosh',c:'#FFB300'},
+      {id:'tanghulu',n:'糖葫芦',e:'🍡',snd:'wood',c:'#E53935'},
+      {id:'orange',n:'橘子',e:'🍊',snd:'pop',c:'#FF9F43'}
+    ],
+    beat:[
+      {id:'drum',n:'小鼓',e:'🥁',inst:'drum',c:'#FF8A65'},
+      {id:'bell',n:'小铃铛',e:'🔔',inst:'bell',c:'#FFD54F'},
+      {id:'xylo',n:'木琴',e:'🎹',inst:'xylophone',c:'#6BCB77'},
+      {id:'maraca',n:'沙锤',e:'🪇',inst:'maraca',c:'#4DD0E1'},
+      {id:'tri',n:'三角铁',e:'🎼',inst:'triangle',c:'#BA68C8'},
+      {id:'woodblock',n:'小木鱼',e:'🪵',inst:'woodblock',c:'#C9A27E'}
+    ],
+    listen:[
+      {id:'red',c:'#FF6B6B',n:'红色'},
+      {id:'yellow',c:'#FFD93D',n:'黄色'},
+      {id:'blue',c:'#4D96FF',n:'蓝色'},
+      {id:'green',c:'#6BCB77',n:'绿色'},
+      {id:'orange',c:'#FF9F43',n:'橙色'},
+      {id:'purple',c:'#BA68C8',n:'紫色'},
+      {id:'pink',c:'#FF80AB',n:'粉色'},
+      {id:'brown',c:'#A1887F',n:'棕色'}
+    ],
+    color:[
+      {id:'red',c:'#FF6B6B',n:'红色',e:'🍎',obj:'苹果',say:'红色，像苹果一样红'},
+      {id:'yellow',c:'#FFD93D',n:'黄色',e:'🍌',obj:'香蕉',say:'黄色，像香蕉一样黄'},
+      {id:'blue',c:'#4D96FF',n:'蓝色',e:'💧',obj:'水珠',say:'蓝色，像天空和水一样蓝'},
+      {id:'green',c:'#6BCB77',n:'绿色',e:'🍃',obj:'叶子',say:'绿色，像小叶子一样绿'},
+      {id:'orange',c:'#FF9F43',n:'橙色',e:'🍊',obj:'橘子',say:'橙色，像橘子一样橙'},
+      {id:'purple',c:'#BA68C8',n:'紫色',e:'🍇',obj:'葡萄',say:'紫色，像葡萄一样紫'},
+      {id:'pink',c:'#FF80AB',n:'粉色',e:'🌸',obj:'小花',say:'粉色，像小花一样粉'},
+      {id:'brown',c:'#A1887F',n:'棕色',e:'🐻',obj:'小熊',say:'棕色，像小熊一样棕'},
+      {id:'grey',c:'#9E9E9E',n:'灰色',e:'🐘',obj:'大象',say:'灰色，像大象一样灰'},
+      {id:'black',c:'#455A64',n:'深色',e:'🌑',obj:'夜空',say:'深色，像夜晚一样深'}
+    ],
+    shape:[{id:'circle',n:'圆形',c:'#FF8A65'},{id:'square',n:'方形',c:'#64B5F6'},{id:'triangle',n:'三角',c:'#81C784'},{id:'star',n:'星形',c:'#FFD54F'},{id:'heart',n:'心形',c:'#EF5350',html:'❤'},
+      {id:'oval',n:'椭圆',c:'#BA68C8'},{id:'diamond',n:'菱形',c:'#4DD0E1'},{id:'rect',n:'长方',c:'#FF9F43'},{id:'cross',n:'十字',c:'#6BCB77'},{id:'crescent',n:'月牙',c:'#FF80AB'}],
+    animal:[
+      {id:'dog',e:'🐶',n:'小狗',c:'#FF8A65',cry:'小狗汪汪',voice:'dog'},
+      {id:'cat',e:'🐱',n:'小猫',c:'#64B5F6',cry:'小猫喵喵',voice:'cat'},
+      {id:'chick',e:'🐤',n:'小鸡',c:'#FFD54F',cry:'小鸡叽叽',voice:'chick'},
+      {id:'cow',e:'🐮',n:'小牛',c:'#81C784',cry:'小牛哞哞',voice:'cow'},
+      {id:'frog',e:'🐸',n:'青蛙',c:'#4DD0E1',cry:'青蛙呱呱',voice:'frog'},
+      {id:'duck',e:'🦆',n:'小鸭',c:'#4FC3F7',cry:'小鸭嘎嘎',voice:'duck'},
+      {id:'bear',e:'🐻',n:'小熊',c:'#BCAAA4',cry:'小熊嗷嗷',voice:'bear'},
+      {id:'rabbit',e:'🐰',n:'小兔',c:'#F8BBD0',cry:'小兔吱吱',voice:'rabbit'}
+    ],
+    emotion:[{id:'happy',e:'😊',n:'开心',c:'#FFD54F'},{id:'sad',e:'😢',n:'难过',c:'#64B5F6'},{id:'angry',e:'😠',n:'生气',c:'#FF8A65'},{id:'surprise',e:'😮',n:'惊讶',c:'#BA68C8'},{id:'scared',e:'😨',n:'害怕',c:'#4DD0E1'},
+      {id:'sleepy',e:'😴',n:'想睡觉',c:'#9575CD'},{id:'shy',e:'😳',n:'害羞',c:'#F48FB1'},{id:'love',e:'🥰',n:'爱你',c:'#F06292'}],
+    sticker:[{id:'s1',e:'🌟',c:'#FFD54F'},{id:'s2',e:'❤',c:'#EF5350'},{id:'s3',e:'🎈',c:'#4DD0E1'},{id:'s4',e:'🌸',c:'#BA68C8'},{id:'s5',e:'🍬',c:'#FF80AB'},{id:'s6',e:'🦋',c:'#64B5F6'},{id:'s7',e:'🐟',c:'#4FC3F7'},{id:'s8',e:'🍋',c:'#FFD54F'},{id:'s9',e:'🍄',c:'#FF8A65'},{id:'s10',e:'🌷',c:'#F06292'}],
+    beads:[{id:'r',e:'🔴',c:'#FF6B6B'},{id:'y',e:'🟡',c:'#FFD93D'},{id:'b',e:'🔵',c:'#4D96FF'},{id:'g',e:'🟢',c:'#6BCB77'},{id:'p',e:'🟣',c:'#BA68C8'}],
+    seek:{targets:['🐰','🐻','🐤','🐮','🐱','🐶','🐸','🦆'],decor:['🌸','🌼','🌻','🍀','🦋','🐝','🍄','🌺','🌷','🍃','🍁','🐚','💧','🍋','🐞','💖']},
+    song:{acts:[{id:'clap',e:'👏',n:'拍拍手',sound:'clap'},{id:'stomp',e:'🦶',n:'跺跺脚',sound:'stomp'},{id:'spin',e:'🔄',n:'转个圈',sound:'spin'},{id:'nod',e:'🙂',n:'点点头',sound:'nod'},{id:'jump',e:'🦘',n:'跳一跳',sound:'jump'},{id:'wave',e:'👋',n:'挥挥手',sound:'wave'}]},
+    trace:[
+      {name:'一条横线',d:'M45 125 L205 125'},
+      {name:'一条竖线',d:'M125 45 L125 205'},
+      {name:'一条斜线',d:'M60 60 L190 190'},
+      {name:'一个圆',d:'M125 125 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0'},
+      {name:'一个方框',d:'M60 60 L190 60 L190 190 L60 190 Z'},
+      {name:'一个三角',d:'M125 50 L200 195 L50 195 Z'},
+      {name:'一颗心',d:'M125 200 C40 140 55 55 105 75 C118 80 125 92 125 100 C125 92 132 80 145 75 C195 55 210 140 125 200 Z'},
+      {name:'一颗星',d:'M125 40 L150 110 L225 112 L165 158 L187 228 L125 185 L63 228 L85 158 L25 112 L100 110 Z'},
+      {name:'一个菱形',d:'M125 40 L205 125 L125 210 L45 125 Z'},
+      {name:'弯弯的波浪',d:'M40 130 Q75 70 110 130 T180 130'},
+      {name:'一座小山',d:'M40 185 L90 105 L125 150 L160 95 L210 185'},
+      {name:'一个十字',d:'M125 55 L125 195 M55 125 L195 125'},
+      {name:'一个半圆',d:'M50 160 A75 75 0 0 1 200 160'},
+      {name:'一道闪电',d:'M150 40 L90 130 L135 130 L110 210 L175 110 L130 110 Z'},
+      {name:'一个小水滴',d:'M125 45 C170 110 190 140 190 165 A65 65 0 1 1 60 165 C60 140 80 110 125 45 Z'},
+      {name:'一轮月牙',d:'M150 45 A80 80 0 1 0 150 205 A60 60 0 1 1 150 45 Z'}
+    ],
+    paw:[
+      {id:'dog',e:'🐶',n:'小狗',paw:'dog'},
+      {id:'cat',e:'🐱',n:'小猫',paw:'cat'},
+      {id:'chick',e:'🐤',n:'小鸡',paw:'chick'},
+      {id:'cow',e:'🐮',n:'小牛',paw:'cow'},
+      {id:'frog',e:'🐸',n:'青蛙',paw:'frog'},
+      {id:'duck',e:'🦆',n:'小鸭',paw:'duck'},
+      {id:'bear',e:'🐻',n:'小熊',paw:'bear'},
+      {id:'rabbit',e:'🐰',n:'小兔',paw:'rabbit'}
+    ],
+    pen:[
+      {id:'p1',name:'短横线',d:'M62 125 L188 125',kind:'line'},
+      {id:'p2',name:'竖线',d:'M125 62 L125 188',kind:'line'},
+      {id:'p3',name:'斜线',d:'M72 72 L178 178',kind:'line'},
+      {id:'p4',name:'长横线',d:'M38 125 L212 125',kind:'line'},
+      {id:'p5',name:'长竖线',d:'M125 38 L125 212',kind:'line'},
+      {id:'p6',name:'折线',d:'M52 178 L92 88 L132 178 L172 92',kind:'curve'},
+      {id:'p7',name:'波浪线',d:'M38 132 Q74 82 110 132 T182 132',kind:'curve'},
+      {id:'p8',name:'半圆',d:'M52 162 A73 73 0 0 1 198 162',kind:'curve'},
+      {id:'p9',name:'圆形',d:'M125 125 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0',kind:'curve'},
+      {id:'p10',name:'方框',d:'M64 64 L186 64 L186 186 L64 186 Z',kind:'curve'},
+      {id:'p11',name:'三角',d:'M125 52 L196 192 L54 192 Z',kind:'curve'},
+      {id:'p12',name:'十字',d:'M125 56 L125 194 M56 125 L194 125',kind:'curve'},
+      {id:'p13',name:'心形',d:'M125 196 C48 142 62 62 105 79 C117 84 125 94 125 101 C125 94 133 84 145 79 C188 62 202 142 125 196 Z',kind:'curve'},
+      {id:'p14',name:'星形',d:'M125 44 L149 108 L216 110 L163 150 L182 216 L125 177 L68 216 L87 150 L34 110 L101 108 Z',kind:'curve'},
+      {id:'p15',name:'螺旋',d:'M125 125 m0 -12 a12 12 0 1 1 -12 12 a24 24 0 1 0 24 -24 a36 36 0 1 1 -36 36 a48 48 0 1 0 48 -48',kind:'curve'},
+      {id:'p16',name:'小房子',d:'M62 190 L62 112 L125 60 L188 112 L188 190 Z',kind:'curve'}
+    ],
+    hanzi:[{id:'h1',c:'一'},{id:'h2',c:'二'},{id:'h3',c:'三'},{id:'h4',c:'四'},{id:'h5',c:'五'},{id:'h6',c:'六'},{id:'h7',c:'七'},{id:'h8',c:'八'},{id:'h9',c:'九'},{id:'h10',c:'十'},{id:'h11',c:'人'},{id:'h12',c:'口'},{id:'h13',c:'手'},{id:'h14',c:'大'},{id:'h15',c:'小'},{id:'h16',c:'上'},{id:'h17',c:'下'},{id:'h18',c:'山'},{id:'h19',c:'水'},{id:'h20',c:'火'},{id:'h21',c:'木'},{id:'h22',c:'日'},{id:'h23',c:'月'}]
+  },
+  /* 关卡：每关使用的条目数量（配对/选图类）或数字范围；共 16 关，难度递进 */
+  levels:{
+    discover:[
+      {ids:['lantern','firecracker','redpacket']},
+      {ids:['lantern','firecracker','redpacket']},
+      {ids:['lantern','dumpling','fish','tanghulu']},
+      {ids:['firecracker','redpacket','orange','firework']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish']},
+      {ids:['lantern','redpacket','dumpling','orange','firework']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','tanghulu']},
+      {ids:['firecracker','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu']},
+      {ids:['lantern','firecracker','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']},
+      {ids:['lantern','firecracker','redpacket','dumpling','fish','firework','tanghulu','orange']}
+    ],
+    beat:[
+      {ids:['drum']},
+      {ids:['drum','bell']},
+      {ids:['drum','bell']},
+      {ids:['drum','bell','xylo']},
+      {ids:['drum','bell','maraca']},
+      {ids:['drum','bell','xylo','tri']},
+      {ids:['drum','bell','xylo','maraca']},
+      {ids:['drum','bell','xylo','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']},
+      {ids:['drum','bell','xylo','maraca','tri','woodblock']}
+    ],
+    listen:[
+      {ids:['red','yellow']},
+      {ids:['red','yellow']},
+      {ids:['red','yellow','blue']},
+      {ids:['red','blue','green']},
+      {ids:['red','yellow','blue','green']},
+      {ids:['red','yellow','blue','green']},
+      {ids:['yellow','blue','green','orange']},
+      {ids:['red','blue','green','orange','purple']},
+      {ids:['red','yellow','blue','green','orange']},
+      {ids:['red','yellow','blue','green','orange','purple']},
+      {ids:['red','yellow','green','pink','brown']},
+      {ids:['red','yellow','blue','green','orange','purple']},
+      {ids:['yellow','blue','green','orange','purple','pink']},
+      {ids:['red','blue','green','orange','purple','pink','brown']},
+      {ids:['red','yellow','blue','green','orange','purple','pink']},
+      {ids:['red','yellow','blue','green','orange','purple','pink','brown']}
+    ],
+    color:[
+      {ids:['red','yellow','blue']},
+      {ids:['red','yellow','blue','green']},
+      {ids:['red','yellow','blue','brown']},
+      {ids:['yellow','blue','green','orange','grey']},
+      {ids:['red','blue','green','orange','purple']},
+      {ids:['red','yellow','green','pink','black']},
+      {ids:['red','yellow','blue','green','orange','purple']},
+      {ids:['yellow','blue','green','purple','pink','brown']},
+      {ids:['red','blue','orange','pink','grey','black']},
+      {ids:['red','yellow','blue','green','orange','purple','pink']},
+      {ids:['yellow','blue','green','orange','purple','brown','grey']},
+      {ids:['red','green','purple','pink','brown','grey','black']},
+      {ids:['red','yellow','blue','green','orange','purple','pink','brown']},
+      {ids:['yellow','blue','green','orange','purple','pink','grey','black']},
+      {ids:['red','yellow','green','orange','brown','grey','black','pink']},
+      {ids:['red','yellow','blue','green','brown','grey','black','pink']}
+    ],
+    shape:[
+      {ids:['circle','square','triangle']},
+      {ids:['circle','square','triangle','star']},
+      {ids:['circle','square','star','heart']},
+      {ids:['circle','square','triangle','star','heart']},
+      {ids:['square','triangle','star','heart','oval']},
+      {ids:['circle','triangle','star','oval','diamond']},
+      {ids:['circle','square','triangle','star','heart','oval']},
+      {ids:['square','star','heart','oval','diamond','rect']},
+      {ids:['circle','triangle','heart','oval','diamond','cross']},
+      {ids:['circle','square','triangle','star','heart','oval','diamond']},
+      {ids:['triangle','star','heart','oval','diamond','rect','cross']},
+      {ids:['circle','square','heart','oval','rect','cross','crescent']},
+      {ids:['circle','square','triangle','star','heart','oval','diamond','rect']},
+      {ids:['triangle','star','heart','oval','diamond','rect','cross','crescent']},
+      {ids:['circle','square','triangle','heart','diamond','rect','cross','crescent']},
+      {ids:['circle','square','triangle','star','heart','oval','diamond','rect']}
+    ],
+    animal:[
+      {ids:['dog','cat','chick']},
+      {ids:['dog','cat','chick','cow']},
+      {ids:['dog','cat','frog','duck']},
+      {ids:['dog','cat','chick','cow','frog']},
+      {ids:['dog','cat','frog','duck','bear']},
+      {ids:['chick','cow','frog','duck','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck']},
+      {ids:['cat','chick','cow','frog','duck','bear']},
+      {ids:['dog','chick','cow','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear']},
+      {ids:['cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']}
+    ],
+    emotion:[
+      {ids:['happy','sad']},
+      {ids:['happy','sad','angry']},
+      {ids:['happy','sad','angry','surprise']},
+      {ids:['happy','sad','angry','surprise','scared']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']},
+      {ids:['happy','sad','angry','surprise','scared','sleepy','shy','love']}
+    ],
+    sticker:[
+      {ids:['s1','s2','s3']},
+      {ids:['s1','s2','s3','s4']},
+      {ids:['s2','s3','s4','s5']},
+      {ids:['s1','s2','s3','s4','s5']},
+      {ids:['s3','s4','s5','s6','s7']},
+      {ids:['s1','s2','s4','s5','s6']},
+      {ids:['s1','s2','s3','s4','s5','s6']},
+      {ids:['s2','s3','s4','s5','s6','s7']},
+      {ids:['s1','s3','s5','s6','s7','s8']},
+      {ids:['s1','s2','s3','s4','s5','s6','s7']},
+      {ids:['s2','s4','s5','s6','s7','s8','s9']},
+      {ids:['s1','s3','s5','s7','s8','s9','s10']},
+      {ids:['s1','s2','s3','s4','s5','s6','s7','s8']},
+      {ids:['s2','s3','s4','s5','s6','s7','s8','s9']},
+      {ids:['s1','s3','s4','s6','s7','s8','s9','s10']},
+      {ids:['s1','s2','s3','s5','s6','s8','s9','s10']}
+    ],
+    beads:[
+      ['r','y','b'],
+      ['r','y','b','g'],
+      ['r','g','r','b'],
+      ['y','b','y','g'],
+      ['r','y','b','g','p'],
+      ['r','r','y','b','g'],
+      ['b','g','b','p','y'],
+      ['r','y','g','b','r','p'],
+      ['y','b','r','g','b','p'],
+      ['r','p','y','g','b','r'],
+      ['g','r','b','y','p','g'],
+      ['b','y','p','r','g','b'],
+      ['r','r','b','b','y','g'],
+      ['p','y','b','g','r','p'],
+      ['y','g','r','p','b','y'],
+      ['r','b','g','y','p','b']
+    ],
+    song:[3,3,4,4,4,4,5,5,5,5,6,6,6,6,6,6],
+    number:[
+      [2,3],
+      [2,3,4],
+      [3,4],
+      [2,4,5],
+      [3,4,5],
+      [4,5],
+      [2,3,4,5],
+      [4,5,6],
+      [3,4,5,6],
+      [2,5,6],
+      [4,5,6],
+      [3,4,5],
+      [2,4,6],
+      [5,6],
+      [3,5,6],
+      [4,5,6]
+    ],
+    seek:[
+      {t:1,pool:6},{t:1,pool:8},{t:1,pool:8},{t:2,pool:8},
+      {t:2,pool:10},{t:2,pool:10},{t:2,pool:12},{t:2,pool:12},
+      {t:3,pool:10},{t:3,pool:12},{t:3,pool:12},{t:3,pool:14},
+      {t:3,pool:14},{t:3,pool:16},{t:3,pool:16},{t:3,pool:16}
+    ],
+    trace:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+    paw:[
+      {ids:['dog','cat','chick']},
+      {ids:['dog','cat','chick','cow']},
+      {ids:['dog','cat','frog','duck']},
+      {ids:['chick','cow','frog','duck']},
+      {ids:['dog','cat','chick','cow','frog']},
+      {ids:['dog','cat','frog','duck','bear']},
+      {ids:['chick','cow','frog','duck','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck']},
+      {ids:['cat','chick','cow','frog','duck','bear']},
+      {ids:['dog','chick','cow','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear']},
+      {ids:['cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['cat','chick','cow','frog','duck','bear','rabbit']},
+      {ids:['dog','cat','chick','cow','frog','duck','bear','rabbit']}
+    ],
+    pen:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+    hanzi:[
+      {ids:['h1']},{ids:['h2']},{ids:['h3']},{ids:['h4']},
+      {ids:['h5']},{ids:['h6']},{ids:['h7']},{ids:['h8']},{ids:['h9']},
+      {ids:['h10','h11']},{ids:['h12','h13']},{ids:['h14','h15']},
+      {ids:['h16','h17']},{ids:['h18','h19']},{ids:['h20','h21']},{ids:['h22','h23']}
+    ]
+  },
+  /* 每关可选配置：关卡名称/引导语（管理端可编辑，缺省为空） */
+  levelMeta:{}
+};
 const CFG_KEY='xydy_cfg_v1';
 const GAME_URL='index.html';
 let CFG=null;
@@ -251,7 +598,7 @@ const CATS=['认知','语言','动作','情绪','观察'];
 const BGS=['coral','blue','green','yellow','purple','cyan'];
 const BGHEX={coral:'#FF8A65',blue:'#64B5F6',green:'#81C784',yellow:'#FFD54F',purple:'#BA68C8',cyan:'#4DD0E1'};
 /* 计数型关卡游戏（每关取N项或按ids） */
-const COUNT_GAMES=['color','shape','animal','emotion','sticker','hanzi'];
+const COUNT_GAMES=['discover','beat','listen','color','shape','animal','emotion','sticker','hanzi','paw'];
 /* 内容字段定义 */
 const META={
   color:{title:'颜色配对',fields:[{k:'n',label:'名称'},{k:'c',label:'颜色',type:'color'}]},
@@ -264,7 +611,11 @@ const META={
   seek:{title:'找一找',seek:true},
   pen:{title:'控笔练习',pen:true},
   hanzi:{title:'汉字描红',stroke:true,fields:[{k:'c',label:'汉字'}]},
-  trace:{title:'描一描',trace:true}
+  trace:{title:'描一描',trace:true},
+  discover:{title:'点一点',fields:[{k:'n',label:'名称'},{k:'e',label:'图标'},{k:'snd',label:'音效',type:'select',opts:['chime','crackle','coin','pop','bloop','whoosh','wood']},{k:'c',label:'底色',type:'color'}]},
+  beat:{title:'敲一敲',fields:[{k:'n',label:'名称'},{k:'e',label:'图标'},{k:'inst',label:'音色',type:'select',opts:['drum','bell','xylophone','maraca','triangle','woodblock']},{k:'c',label:'底色',type:'color'}]},
+  listen:{title:'听指令点一点',fields:[{k:'n',label:'名称'},{k:'c',label:'颜色',type:'color'}]},
+  paw:{title:'脚印找动物',fields:[{k:'e',label:'动物图标'},{k:'n',label:'名称'},{k:'paw',label:'脚印类型',type:'select',opts:['dog','cat','chick','cow','frog','duck','bear','rabbit']}]}
 };
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1700)}
@@ -375,7 +726,7 @@ function applyGame(){const g=CFG.games[editingGame];g.name=val('eg_name');g.emoj
 function closeEdit(){const p=document.getElementById('gameEdit');if(p)p.remove()}
 
 /* ===== 内容与关卡（合并） ===== */
-const configable=['color','shape','animal','emotion','sticker','beads','song','seek','trace','pen','number','hanzi'];
+const configable=['discover','beat','listen','color','shape','animal','emotion','sticker','beads','song','seek','trace','pen','paw','number','hanzi'];
 function initConfig(){
   const sel=document.getElementById('cfgGame');
   if(!sel.options.length){
@@ -396,6 +747,18 @@ function renderConfig(){
     panel.innerHTML=numberEditor(gid);
   }else if(gid==='animal'){
     tip.textContent='听声选图：可为每只动物上传自定义叫声（本地保存）';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='discover'){
+    tip.textContent='点一点（零失败地基）：点场景里任何东西都会动、会叫、会说出名字，不需要听懂指令也不判对错。适合最小的宝宝；每关点遍全部即过关';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='beat'){
+    tip.textContent='敲一敲：每件乐器音色不同（鼓=低沉咚、木鱼=干脆嗒、三角铁=清亮叮、沙锤=沙沙、铃铛=叮铃、木琴=音阶上行）。随便敲，每件都敲过即过关';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='listen'){
+    tip.textContent='听指令点一点（第 0 阶）：语音说“红色”，宝宝从几个色块里点出红的。单步指认，只练听懂指令+看准一个，建议放在最前面给最小的宝宝玩';
+    panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
+  }else if(gid==='paw'){
+    tip.textContent='脚印找动物：看脚印猜动物。每关挑选本关出场的动物；脚印形状按「脚印类型」自动生成（狗/猫/鸡/牛/蛙/鸭/熊/兔各不同）';
     panel.innerHTML=contentEditor(gid)+levelsEditor(gid,true);
   }else if(gid==='emotion'){
     tip.textContent='看表情选情绪：每关挑选内容';

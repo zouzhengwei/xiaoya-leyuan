@@ -390,6 +390,137 @@ svg('ui_night', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
 <g fill="#fff" opacity=".85"><circle cx="9" cy="10" r="1"/><circle cx="13" cy="16" r=".8"/><circle cx="8" cy="22" r=".9"/></g>
 </g>`);
 
+/* ============ 珠子 / 旗帜（配合游戏内容库） ============ */
+/* 珠子：纯色圆 + 高光，与 c_* 颜色块同结构（无描边） */
+[['bead_r','#FF6B6B'],['bead_y','#FFD93D'],['bead_g','#6BCB77'],['bead_b','#4D96FF'],['bead_p','#BA68C8']]
+  .forEach(([name,fill])=>{
+    svg(name,`<circle cx="18" cy="18" r="14" fill="${fill}"/>`+
+      `<ellipse cx="12.5" cy="12" rx="4.2" ry="2.8" fill="#fff" opacity="0.5" transform="rotate(-25 12.5 12)"/>`);
+  });
+
+/* 终点小旗（控笔/描一描的结束标记） */
+svg('ui_flag', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10 4v28" fill="none"/>
+<path d="M10 6h17l-4 6 4 6H10z" fill="#FF8A65"/>
+<path d="M10 6h17l-4 6h-13z" fill="#FFAB91" stroke="none"/>
+</g>`);
+
+/* ============ 乐器（敲一敲玩法） ============ */
+svg('ins_drum', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M5 12v10c0 4.5 5.8 8 13 8s13-3.5 13-8V12" fill="#D9534F"/>
+<ellipse cx="18" cy="12" rx="13" ry="7.4" fill="#FBF3E8"/>
+<ellipse cx="18" cy="12" rx="13" ry="7.4" fill="none"/>
+<path d="M6.5 14.5l3.4 2.6 3.4-2.6 3.4 2.6 3.4-2.6 3.4 2.6 3.4-2.6" fill="none" stroke-width="1.2"/>
+<path d="M9 22l1.6 2.2M27 22l-1.6 2.2" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+</g>`);
+
+svg('ins_bell', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M18 6.5a2.2 2.2 0 0 1 2.2 2.2v1.1c3.6 1 6.3 4.1 6.3 7.9v5l2 3H7.5l2-3v-5c0-3.8 2.7-6.9 6.3-7.9V8.7A2.2 2.2 0 0 1 18 6.5z" fill="#FFC94D"/>
+<path d="M11.5 19.7h13" fill="none" stroke-width="1.2"/>
+<circle cx="18" cy="27.6" r="2.5" fill="#E0A800"/>
+<circle cx="18" cy="5" r="1.8" fill="#E0A800"/>
+</g>`);
+
+svg('ins_xylophone', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
+<rect x="5" y="8" width="26" height="4.2" rx="2.1" fill="#FF8A65"/>
+<rect x="5" y="15" width="26" height="4.2" rx="2.1" fill="#FFD54F"/>
+<rect x="5" y="22" width="26" height="4.2" rx="2.1" fill="#6BCB77"/>
+<rect x="5" y="29" width="26" height="4.2" rx="2.1" fill="#4D96FF"/>
+<g fill="none" stroke-width="1.1"><path d="M9 10.1v24M27 10.1v24"/></g>
+</g>`);
+
+svg('ins_maraca', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<rect x="15.8" y="18" width="4.4" height="13.5" rx="2.2" fill="#C9A27E"/>
+<ellipse cx="18" cy="12" rx="8.6" ry="8.8" fill="#FFB74D"/>
+<path d="M11 9.2c4 1.6 10 1.6 14 0M10.4 13c4.6 1.8 10.6 1.8 15.2 0" fill="none" stroke-width="1.1"/>
+<path d="M18 3.4v2.2" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+</g>`);
+
+svg('ins_triangle', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M18 6.5L30 28H6z" fill="none" stroke-width="3.4"/>
+<path d="M18 6.5L30 28H6z" fill="#FFF3C4" opacity=".9" stroke="none"/>
+<circle cx="18" cy="6.5" r="1.6" fill="#E0A800"/>
+<path d="M24 9l5-4" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+</g>`);
+
+svg('ins_woodblock', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<rect x="5" y="13" width="26" height="15" rx="5.5" fill="#C9A27E"/>
+<path d="M12 20.5h12" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M25 7l6-3" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="24.5" cy="7.6" r="2.2" fill="#8D6E63" stroke-width="1.3"/>
+</g>`);
+
+/* ============ 除夕物件（点一点玩法） ============ */
+svg('cj_lantern', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M18 2.5v3" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="10" y="5" width="16" height="3.4" rx="1.7" fill="#E0A800"/>
+<ellipse cx="18" cy="17.5" rx="10.5" ry="9.4" fill="#E53935"/>
+<path d="M12.5 10.6c3.6 1.8 7.4 1.8 11 0" fill="none" stroke-width="1.1" opacity=".55"/>
+<rect x="10" y="26.2" width="16" height="3.2" rx="1.6" fill="#E0A800"/>
+<path d="M18 29.4v4.2M15.6 33.6h4.8" fill="none" stroke="#E0A800" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M14 14.5c0-2 1.8-3.4 4-3.4" fill="none" stroke="#FFCDD2" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+</g>`);
+
+svg('cj_firecracker', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
+<rect x="15.4" y="10" width="6" height="22" rx="2.4" fill="#E53935"/>
+<path d="M18 10V6" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M18 6l2.6-2.4M18 6l-2.6-2.4M18 6V3" fill="none" stroke="#FFB300" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="8.6" y="14.5" width="5.4" height="9" rx="2" fill="#EF5350" transform="rotate(-16 11.3 19)"/>
+<rect x="22" y="14.5" width="5.4" height="9" rx="2" fill="#EF5350" transform="rotate(16 24.7 19)"/>
+<path d="M15.4 16.4h6M15.4 21h6M15.4 25.6h6" fill="none" stroke="#FFCDD2" stroke-width="1.1" opacity=".8"/>
+</g>`);
+
+svg('cj_redpacket', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<rect x="7.5" y="4.5" width="21" height="27" rx="3.2" fill="#E53935"/>
+<path d="M7.5 11.5c4.2 2 16.8 2 21 0" fill="none" stroke-width="1.3" opacity=".85"/>
+<circle cx="18" cy="19" r="4.4" fill="#FFD54F"/>
+<path d="M16.2 19h3.6M18 17.2v3.6" fill="none" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M11 8.4c0-1.4 1.2-2.4 2.8-2.4" fill="none" stroke="#FFCDD2" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+</g>`);
+
+svg('cj_dumpling', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M5.5 19c0-6 3-11.5 12.5-11.5S30.5 13 30.5 19c0 5.4-4.6 9-12.5 9S5.5 24.4 5.5 19z" fill="#FBF3E8"/>
+<path d="M9.5 15.2c.9-2.4 2.6-3.8 4.6-3.8 1.2 0 1.2 1.2 0 1.8-1.6.8-2.6 1.8-3 3.4-.4 1.4-1.9 1-1.6-1.4z" fill="#EFE0D3" stroke="none"/>
+<path d="M8 19.6c2.4 2.2 6.2 3.4 10 3.4s7.6-1.2 10-3.4" fill="none" stroke-width="1.3" opacity=".7"/>
+<path d="M13 12.2c-1.2.8-2 2-2.2 3.4M23 12.2c1.2.8 2 2 2.2 3.4" fill="none" stroke-width="1.1" opacity=".55"/>
+</g>`);
+
+svg('cj_fish', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<path d="M22.5 18c0-5-4.4-9-9.8-9-3.4 0-6.4 1.8-8.2 4.6L1.8 10.8c-.8-.4-1.4.2-1.2 1 1 4.4 1 8.2 0 12.6-.2.8.4 1.4 1.2 1l2.7-2.8C6.3 25.4 9.3 27 12.7 27c5.4 0 9.8-4 9.8-9z" fill="#FF8A65"/>
+<circle cx="9.6" cy="15.4" r="1.8" fill="#3A2E2A" stroke="none"/>
+<circle cx="10.2" cy="14.8" r=".6" fill="#fff" stroke="none"/>
+<path d="M15 13.4c1.8 2 1.8 5.2 0 7.2" fill="none" stroke-width="1.2" opacity=".7"/>
+<path d="M23.4 18c.6-1.4 1.6-2.4 2.8-2.8M23.4 18c.6 1.4 1.6 2.4 2.8 2.8" fill="none" stroke-width="1.2" opacity=".5"/>
+</g>`);
+
+svg('cj_firework', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
+<g stroke="#FFB300" stroke-width="1.7" stroke-linecap="round" fill="none">
+<path d="M18 18V5M18 18v13M18 18H5M18 18h13"/>
+<path d="M18 18L8.8 8.8M18 18l9.2 9.2M18 18L27.2 8.8M18 18l-9.2 9.2"/>
+</g>
+<g stroke="none"><circle cx="18" cy="4.4" r="2.1" fill="#FF7043"/><circle cx="18" cy="31.6" r="2.1" fill="#4DD0E1"/>
+<circle cx="4.4" cy="18" r="2.1" fill="#6BCB77"/><circle cx="31.6" cy="18" r="2.1" fill="#FFD54F"/>
+<circle cx="7.6" cy="7.6" r="1.9" fill="#BA68C8"/><circle cx="28.4" cy="28.4" r="1.9" fill="#FF80AB"/>
+<circle cx="28.4" cy="7.6" r="1.9" fill="#4D96FF"/><circle cx="7.6" cy="28.4" r="1.9" fill="#FFD54F"/>
+<circle cx="18" cy="18" r="3.2" fill="#FFF3C4"/></g>
+</g>`);
+
+svg('cj_tanghulu', `<g stroke="${INK}" stroke-width="1.5" stroke-linejoin="round">
+<path d="M18 9.5v25" fill="none" stroke="#8D6E63" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="18" cy="10.5" r="4.6" fill="#E53935"/>
+<circle cx="18" cy="19" r="5" fill="#E53935"/>
+<circle cx="18" cy="28" r="5.4" fill="#E53935"/>
+<g fill="#FFCDD2" stroke="none"><circle cx="16.2" cy="8.8" r="1.3"/><circle cx="16" cy="17.2" r="1.5"/><circle cx="15.8" cy="26" r="1.6"/></g>
+</g>`);
+
+svg('cj_orange', `<g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round">
+<circle cx="18" cy="20" r="13" fill="#FF9F43"/>
+<path d="M18 7.4c0-2.6 1.8-4.4 4.4-4.8.5 0 .9.4.8.9-.3 2.6-2 4.3-4.5 4.6z" fill="#6BCB77"/>
+<path d="M18 7.6v3.8" fill="none" stroke="#8D6E63" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M11 13.4c2-2.2 5-3.2 7.8-2.8" fill="none" stroke="#FFF3E0" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+<g stroke="#E8892B" stroke-width="1.1" opacity=".65" fill="none"><path d="M8.6 24c2.6 3 6 4.6 9.4 4.6"/></g>
+</g>`);
+
 /* ============ 写盘 ============ */
 let n = 0;
 for (const [name, body] of Object.entries(out)) {
